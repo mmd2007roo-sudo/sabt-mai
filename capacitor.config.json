@@ -1,5 +1,5 @@
 {
-  "appId": "com.finora.app",
+  "appId": "app.finora.money",
   "appName": "Finora",
   "webDir": "www",
   "server": { "androidScheme": "https" }
