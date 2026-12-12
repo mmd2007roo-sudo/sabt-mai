@@ -1,0 +1,25 @@
+{
+  "name": "finora-desktop",
+  "version": "1.0.0",
+  "description": "Finora - مدیریت مالی شخصی و خانوادگی",
+  "main": "main.js",
+  "author": "Finora",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "app.finora.desktop",
+    "productName": "Finora",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "app/**/*", "build/icon.png"],
+    "win": { "target": ["nsis", "portable"] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "perMachine": false, "artifactName": "Finora-Setup-${version}.${ext}" },
+    "portable": { "artifactName": "Finora-Portable-${version}.${ext}" }
+  }
+}
