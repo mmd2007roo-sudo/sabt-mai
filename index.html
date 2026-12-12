@@ -535,6 +535,31 @@ body::after{content:"";position:fixed;inset:0;z-index:400;pointer-events:none;op
 
 .acct-id{display:flex;align-items:center;gap:12px;margin:12px 0}.acct-av{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff;background:linear-gradient(135deg,var(--a1),var(--a3))}.acct-id b{display:block;word-break:break-all;font-size:14px}.acct-id small{display:block;color:var(--mut);font-size:12px;line-height:1.7}
 @font-face{font-family:"Vazirmatn Local";src:url("fonts/Vazirmatn.woff2") format("woff2");font-weight:100 900;font-display:swap}
+.imp-map{display:grid;grid-template-columns:120px 1fr;gap:8px 10px;align-items:center;margin-bottom:12px;font-size:13px}
+.imp select,.imp-sel,#qa-text{width:100%;border-radius:12px;background:var(--inset);border:1px solid var(--line);color:var(--text);padding:0 10px;height:42px;font:inherit;font-size:13px;color-scheme:light dark}
+#qa-text{height:auto;padding:10px;line-height:1.9;resize:vertical}
+.imp-chk{display:flex;gap:8px;align-items:center;font-size:12.5px;margin:6px 0}
+.imp-chk input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;width:18px;height:18px;min-height:0;padding:0;flex:none;margin:0;accent-color:var(--a1)}
+.imp-stats{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;margin:10px 0 4px}.imp-stats .ok{color:var(--green);font-weight:700}.imp-stats .bad{color:var(--red)}
+.imp-tbl{max-height:210px;overflow:auto;border:1px solid var(--line);border-radius:12px}.imp-tbl table{width:100%;border-collapse:collapse;font-size:12.5px}.imp-tbl td{padding:6px 8px;border-bottom:1px solid var(--line)}.imp-tbl td.num{text-align:left;white-space:nowrap;direction:ltr;font-weight:700}
+.imp-tbl .badge{display:inline-block;padding:0 8px;border-radius:99px;color:#fff;font-size:11px}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:99px;background:var(--inset);border:1px solid var(--line);font-size:12.5px;color:var(--text)}
+.an-wrap{display:grid;gap:14px}.an-wrap .card{margin:0}
+.an-hh{display:flex;align-items:center;gap:16px}.an-hh h2{margin:2px 0;font-size:26px}.an-hh p{font-size:12.5px;margin:0}
+.ring{position:relative;display:inline-grid;place-items:center;flex:none}.ring .ring-n{position:absolute;font-size:30px;font-weight:800}.ring.sm .ring-n{font-size:18px}
+.an-comp{display:grid;gap:12px;margin-top:14px}.an-c small,.an-b small{display:block;color:var(--mut);font-size:12px;margin-top:4px;line-height:1.7}
+.an-ct{display:flex;justify-content:space-between;gap:8px;font-size:13.5px}.an-ct span{color:var(--mut);font-size:12.5px}
+.an-note{font-size:12.5px;line-height:1.9;margin:12px 0 0}.small{font-size:12px}
+.an-svg{width:100%;height:auto;display:block;margin-top:8px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%}.dot.g{background:var(--green)}.dot.r{background:var(--red)}
+.an-fc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.an-fc div{background:var(--inset);border-radius:14px;padding:10px 12px}.an-fc small{display:block;color:var(--mut);font-size:11.5px}.an-fc b{display:block;font-size:13.5px}.an-fc em{display:block;font-style:normal;color:var(--mut);font-size:11px;margin-top:2px}
+.an-b{display:block;width:100%;text-align:right;padding:10px 0;border-bottom:1px solid var(--line)}.an-b:last-of-type{border-bottom:0}
+.an-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.an-ins{display:grid;gap:8px}.an-i{border-right:4px solid;border-radius:12px;background:var(--inset);padding:9px 12px;font-size:13px;line-height:1.9}.an-i b{margin-left:6px}
+.an-fx{display:grid;gap:8px}.an-fx div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;background:var(--inset);border-radius:12px;padding:8px 12px;font-size:13px}.an-fx small{grid-column:1/-1;color:var(--mut);font-size:11.5px}
+.an-tips{margin:0;padding:0 20px 0 0;line-height:2.1;font-size:13.5px;list-style-type:persian}
+.an-teaser{display:flex;align-items:center;gap:14px;padding:12px 16px;margin:0 0 14px}.an-teaser div{flex:1}.an-teaser b{display:block}.an-teaser small{color:var(--mut);font-size:12px;line-height:1.7}
+@media (max-width:520px){.an-fc{grid-template-columns:1fr}}
 </style>
 <script>try{var d=JSON.parse(localStorage.getItem('finora_db')||'{}');var r=document.documentElement;r.dataset.theme=d.theme==='light'||d.theme==='amoled'?d.theme:'dark';r.dataset.accent=d.accent||'aurora'}catch(e){}try{if(sessionStorage.getItem('fs'))document.documentElement.classList.add('nosplash');else sessionStorage.setItem('fs','1')}catch(e){}</script>
 </head>
@@ -573,6 +598,7 @@ body::after{content:"";position:fixed;inset:0;z-index:400;pointer-events:none;op
       <a class="navitem" data-nav="tx" href="#/tx"><span data-ic="list"></span>تراکنش‌ها</a>
       <a class="navitem" data-nav="invest" href="#/invest"><span data-ic="coin"></span>سرمایه‌گذاری</a>
       <a class="navitem" data-nav="report" href="#/report"><span data-ic="chart"></span>گزارش</a>
+      <a class="navitem" data-nav="analysis" href="#/analysis"><span data-ic="spark"></span>تحلیل</a>
       <a class="navitem" data-nav="acc" href="#/acc"><span data-ic="wallet"></span>حساب‌ها</a>
       <a class="navitem" data-nav="family" href="#/family"><span data-ic="users"></span>خانواده</a>
       <a class="navitem" data-nav="cats" href="#/cats"><span data-ic="tag"></span>دسته‌بندی‌ها</a>
@@ -796,7 +822,7 @@ const Store = (() => {
   const state = { corrupted: false, noStorage: false };
 
   function fresh() {
-    const d = { v: 2, currency: 'تومان', theme: 'dark', accent: 'aurora', seq: 0, accounts: [], members: [], categories: [], transactions: [], recurring: [], prices: {}, lastBackup: 0 };
+    const d = { v: 2, currency: 'تومان', theme: 'dark', accent: 'aurora', seq: 0, accounts: [], members: [], categories: [], transactions: [], recurring: [], prices: {}, lastBackup: 0, budgets: {}, saveTarget: 20 };
     const id = () => ++d.seq;
     d.accounts.push({ id: id(), name: 'کیف پول نقدی', initial: 0, icon: '👛', color: PALETTE[2] },
                     { id: id(), name: 'حساب بانکی', initial: 0, icon: '🏦', color: PALETTE[0] });
@@ -833,7 +859,7 @@ const Store = (() => {
       currency: CURRENCIES[raw.currency] !== undefined ? raw.currency : 'تومان',
       theme: raw.theme === 'light' ? 'light' : raw.theme === 'amoled' ? 'amoled' : 'dark',
       accent: ['aurora', 'ocean', 'emerald', 'sunset', 'rose'].includes(raw.accent) ? raw.accent : 'aurora',
-      seq: 0, accounts: [], members: [], categories: [], transactions: [], recurring: [], prices: {},
+      seq: 0, accounts: [], members: [], categories: [], transactions: [], recurring: [], prices: {}, budgets: {}, saveTarget: Math.min(90, Math.max(1, Math.round(Number(raw.saveTarget)) || 20)),
       lastBackup: Number(raw.lastBackup) > 0 ? Number(raw.lastBackup) : 0
     };
     d.accounts = clean(raw.accounts, (x, id) => { const name = str(x.name, 40); return name ? { id, name, initial: num(x.initial), icon: str(x.icon, 8) || '💳', color: color(x.color, id) } : null; });
@@ -893,6 +919,9 @@ const Store = (() => {
     });
     if (raw.prices && typeof raw.prices === 'object' && !Array.isArray(raw.prices)) {
       for (const [k, v] of Object.entries(raw.prices)) { const n = Number(v); if (k.length <= 100 && Number.isFinite(n) && n >= 0 && Object.keys(d.prices).length < 500) d.prices[k] = n; }
+    }
+    if (raw.budgets && typeof raw.budgets === 'object' && !Array.isArray(raw.budgets)) {
+      for (const [k, v] of Object.entries(raw.budgets)) { const n = Number(v); if (Number.isFinite(n) && n > 0 && n < 1e13 && d.categories.some(c => c.kind === 'expense' && c.id === Number(k))) d.budgets[k] = n; }
     }
     d.seq = seq;
     return { db: d, dropped };
@@ -1365,7 +1394,7 @@ const Charts = (() => {
     return `${head(`${greet} 👋`, `امروز ${dlong(J.todayIso())}`, monthNav())}
       <div class="grid-top">${hero}${stats}</div>
       ${empty ? `<section class="card">${emptyBlock('🚀', 'شروع کنیم!', 'اولین درآمد یا هزینه‌ات را ثبت کن تا نمودارها و گزارش‌ها زنده شوند. اگر می‌خواهی اول برنامه را امتحان کنی، داده‌ی نمونه بارگذاری کن.', `<div class="empty-acts"><button type="button" class="btn primary" data-act="newTx">${ic('plus')} ثبت اولین تراکنش</button><button type="button" class="btn ghost" data-act="sample">${ic('spark')} داده‌ی نمونه</button></div>`)}</section>` : `
-      <div class="grid2">${barsCard(6, 'درآمد و هزینه، ۶ ماه اخیر')}${catCard(list, 'expense', 'هزینه‌ها بر اساس دسته')}</div>
+      ${teaser()}<div class="grid2">${barsCard(6, 'درآمد و هزینه، ۶ ماه اخیر')}${catCard(list, 'expense', 'هزینه‌ها بر اساس دسته')}</div>
       ${dailyCard('روند روزانه‌ی ' + J.MONTHS[m - 1])}
       <section class="card"><div class="card-h"><h3>آخرین تراکنش‌ها</h3><a class="link" href="#/tx">مشاهده همه ${ic('chevL')}</a></div><div class="txlist">${recent.map(t => txRow(t, { date: true })).join('')}</div></section>`}`;
   };
@@ -1424,6 +1453,8 @@ const Charts = (() => {
           <button type="button" class="btn ghost sm" data-act="csvTx">${ic('download')} خروجی CSV</button>
           <button type="button" class="btn ghost sm" data-act="xlsxTx">${ic('download')} Excel</button>
           <button type="button" class="btn ghost sm" data-act="pdfTx">${ic('download')} PDF</button>
+          <button type="button" class="btn ghost sm" data-act="importFile">${ic('upload')} ورود از فایل</button>
+          <button type="button" class="btn ghost sm" data-act="quickAdd">${ic('plus')} ثبت سریع</button>
         </div></section>
       <div class="sumbar" id="txsum"></div><div id="txlist"></div>`;
   };
@@ -1569,6 +1600,7 @@ const Charts = (() => {
         <div class="accents" id="accents">${ACCENTS.map(([id, n, c1, c2]) => `<button type="button" class="acsw ${db.accent === id ? 'on' : ''}" style="--c1:${c1};--c2:${c2}" data-act="accent" data-v="${id}" aria-label="رنگ ${n}">${n}</button>`).join('')}</div>
         <hr><h3>واحد پول</h3><div class="field"><select id="currency" aria-label="واحد پول">${Object.keys(Store.CURRENCIES).map(c => `<option ${c === db.currency ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
         <p class="note">${ic('info')}<span>واحد پول فقط روی نمایش اثر دارد و مبالغ تبدیل نمی‌شوند. برای دلار، یورو و پوند دو رقم اعشار مجاز است.</span></p></section>
+      <section class="card set"><h3>ورود اطلاعات</h3><p class="mut">تراکنش‌های بانک یا فایل خودت را از Excel یا CSV وارد کن. ستون‌ها خودکار تشخیص داده می‌شوند و ردیف‌های تکراری رد می‌شوند. قبل از ورود، یک نسخه‌ی پشتیبان نگه داشته می‌شود.</p><div class="btn-row"><button type="button" class="btn primary" data-act="importFile">${ic('upload')} ورود از Excel / CSV</button><button type="button" class="btn ghost" data-act="quickAdd">${ic('plus')} ثبت سریع با متن</button></div></section>
       <section class="card set"><h3>پشتیبان‌گیری و انتقال</h3><p class="mut">داده‌ها فقط روی همین دستگاه و مرورگر ذخیره می‌شوند. برای انتقال به دستگاه دیگر یا ایمن‌ماندن از پاک‌شدن مرورگر، فایل پشتیبان بگیر.</p>
         <div class="kv"><span>آخرین پشتیبان</span><b>${lb}</b></div><div class="kv"><span>حافظه‌ی پایدار</span><b id="persist">…</b></div>
         <div class="btn-row"><button type="button" class="btn primary" data-act="backup">${ic('download')} دانلود پشتیبان</button><button type="button" class="btn ghost" data-act="restore">${ic('upload')} بازیابی</button></div></section>
@@ -1581,10 +1613,10 @@ const Charts = (() => {
   const jIsoFromMs = ms => { const d = new Date(ms); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
   pages.more = () => `${head('بیشتر', 'مدیریت حساب‌ها، خانواده و تنظیمات')}<div class="morelist">${[
-    ['acc', 'wallet', 'حساب‌ها', 'کیف پول، بانک و کارت‌ها'], ['family', 'users', 'خانواده', 'اعضا و سهم هر نفر'], ['cats', 'tag', 'دسته‌بندی‌ها', 'ساخت و ویرایش دسته‌ها'], ['invest', 'coin', 'سرمایه‌گذاری', 'پرتفوی، سود و زیان دارایی‌ها'], ['recur', 'repeat', 'تکرارشونده‌ها', 'اجاره، قسط و اشتراک‌ها'], ['settings', 'gear', 'تنظیمات', 'تم، واحد پول، پشتیبان‌گیری']
+    ['analysis', 'spark', 'تحلیل هوشمند', 'سلامت مالی، بودجه و پیش‌بینی'], ['acc', 'wallet', 'حساب‌ها', 'کیف پول، بانک و کارت‌ها'], ['family', 'users', 'خانواده', 'اعضا و سهم هر نفر'], ['cats', 'tag', 'دسته‌بندی‌ها', 'ساخت و ویرایش دسته‌ها'], ['invest', 'coin', 'سرمایه‌گذاری', 'پرتفوی، سود و زیان دارایی‌ها'], ['recur', 'repeat', 'تکرارشونده‌ها', 'اجاره، قسط و اشتراک‌ها'], ['settings', 'gear', 'تنظیمات', 'تم، واحد پول، پشتیبان‌گیری']
   ].map(([p, i, t, s]) => `<a class="card morerow" href="#/${p}"><span class="mi">${ic(i)}</span><div><b>${t}</b><small>${s}</small></div>${ic('chevL')}</a>`).join('')}</div>`;
 
-  const TITLES = { dash: 'داشبورد', tx: 'تراکنش‌ها', acc: 'حساب‌ها', report: 'گزارش', family: 'خانواده', cats: 'دسته‌بندی‌ها', invest: 'سرمایه‌گذاری', recur: 'تکرارشونده‌ها', settings: 'تنظیمات', more: 'بیشتر' };
+  const TITLES = { dash: 'داشبورد', tx: 'تراکنش‌ها', acc: 'حساب‌ها', report: 'گزارش', family: 'خانواده', cats: 'دسته‌بندی‌ها', invest: 'سرمایه‌گذاری', recur: 'تکرارشونده‌ها', settings: 'تنظیمات', more: 'بیشتر', analysis: 'تحلیل هوشمند' };
 
   /* ---------- رندر ---------- */
   function renderBanners() {
@@ -1614,7 +1646,7 @@ const Charts = (() => {
     document.title = `${TITLES[ui.page]} | Finora`;
   }
   function markNav() {
-    const group = ['more', 'acc', 'family', 'cats', 'invest', 'recur', 'settings'];
+    const group = ['more', 'analysis', 'acc', 'family', 'cats', 'invest', 'recur', 'settings'];
     $$('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === ui.page || (a.dataset.nav === 'more' && group.includes(ui.page))));
   }
   function route() {
@@ -1844,6 +1876,114 @@ const Charts = (() => {
     download(new Blob(['﻿' + [head_, ...rows].map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }), name);
     toast('فایل CSV آماده شد ✓');
   }
+  /* ================= موتور تحلیل مالی (همه‌چیز روی همین دستگاه) ================= */
+  const Eng = (() => {
+    const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+    const sum = a => a.reduce((x, y) => x + y, 0), mean = a => a.length ? sum(a) / a.length : 0;
+    const std = a => { if (a.length < 2) return 0; const m = mean(a); return Math.sqrt(mean(a.map(v => (v - m) ** 2))); };
+    const slope = a => { const n = a.length; if (n < 3) return 0; const mx = (n - 1) / 2, my = mean(a); let nu = 0, de = 0; a.forEach((v, i) => { nu += (i - mx) * (v - my); de += (i - mx) ** 2; }); return de ? nu / de : 0; };
+    const nowYM = () => { const t = J.fromIso(J.todayIso()); return { y: t.y, m: t.m }; };
+    /* n ماه منتهی به ماه ym (شامل آن)، قدیمی ← جدید */
+    function months(n, ym = nowYM()) {
+      const out = [];
+      for (let i = n - 1; i >= 0; i--) {
+        const p = J.addMonth(ym.y, ym.m, -i), [s, e] = J.range(p.y, p.m), list = Store.inRange(s, e), T = Store.totals(list);
+        const byCat = new Map(Store.group(list, 'expense', t => t.category).map(r => [r.key, r.value]));
+        out.push({ y: p.y, m: p.m, s, e, label: J.SHORT ? J.SHORT[p.m - 1] : J.MONTHS[p.m - 1], full: `${J.MONTHS[p.m - 1]} ${fa(p.y)}`, inc: T.inc, exp: T.exp, net: T.net, inv: T.inv, count: T.count, byCat });
+      }
+      return out;
+    }
+    const isCur = (mo, ym = nowYM()) => mo.y === ym.y && mo.m === ym.m;
+    /* ماه‌های کامل و دارای داده (برای میانگین‌ها) */
+    const hist = (ms, ym = nowYM()) => ms.filter(x => !isCur(x, ym) && x.count > 0);
+
+    function forecast(ms, ym = nowYM()) {
+      const h = hist(ms, ym).slice(-6); if (h.length < 2) return null;
+      const w = [0.2, 0.3, 0.5], last = h.slice(-3), ws = w.slice(-last.length), wsum = sum(ws);
+      const wavg = k => sum(last.map((x, i) => x[k] * ws[i])) / wsum;
+      const tr = k => slope(h.map(x => x[k])) * 0.5;
+      const exp = Math.max(0, wavg('exp') + tr('exp')), inc = Math.max(0, wavg('inc') + tr('inc'));
+      const sd = std(h.map(x => x.exp));
+      return { exp, inc, net: inc - exp, expLo: Math.max(0, exp - sd), expHi: exp + sd, expSlope: slope(h.map(x => x.exp)), expMean: mean(h.map(x => x.exp)), months: h.length };
+    }
+
+    /* هزینه‌های ثابت احتمالی: دسته + شرح مشابه، حداقل ۳ ماه، مبلغ نزدیک به هم */
+    function fixedCosts(ms) {
+      const from = ms[0].s, to = ms[ms.length - 1].e, g = new Map();
+      for (const t of Store.inRange(from, to)) {
+        if (t.type !== 'expense') continue;
+        const key = `${t.category}|${U.norm(t.note || '').replace(/[0-9۰-۹]+/g, '').trim().slice(0, 24)}`, o = g.get(key) || { cat: t.category, note: t.note || '', items: [] };
+        o.items.push(t); g.set(key, o);
+      }
+      const out = [];
+      for (const o of g.values()) {
+        const mset = new Set(o.items.map(t => t.date.slice(0, 7))), jm = new Set(o.items.map(t => { const j = J.fromIso(t.date); return j.y * 100 + j.m; }));
+        if (jm.size < 3) continue;
+        const am = o.items.map(t => t.amount).sort((a, b) => a - b), med = am[Math.floor(am.length / 2)];
+        const near = o.items.filter(t => Math.abs(t.amount - med) <= med * 0.15).length;
+        if (near / o.items.length < 0.7) continue;
+        out.push({ cat: o.cat, note: o.note, amount: med, months: jm.size });
+      }
+      return out.sort((a, b) => b.amount - a.amount).slice(0, 8);
+    }
+
+    /* دسته‌های غیرعادی: ماه جاری نسبت به الگوی ماه‌های قبل */
+    function anomalies(ms, mo) {
+      const h = ms.filter(x => x !== mo && x.count > 0 && (x.y * 100 + x.m) < (mo.y * 100 + mo.m)).slice(-6); if (h.length < 3) return [];
+      const out = [];
+      for (const [cat, v] of mo.byCat) {
+        const hs = h.map(x => x.byCat.get(cat) || 0), m = mean(hs), sd = std(hs); if (m <= 0) continue;
+        const z = sd > 0 ? (v - m) / sd : (v > m * 1.5 ? 3 : 0), extra = v - m;
+        if (z >= 1.5 && extra >= mo.exp * 0.05) out.push({ cat, v, mean: m, z, extra });
+      }
+      return out.sort((a, b) => b.extra - a.extra).slice(0, 5);
+    }
+
+    function budgetStatus(mo, live) {
+      const b = db.budgets || {}, today = J.todayIso(), days = live ? Math.max(1, J.isoToJdn(today) - J.isoToJdn(mo.s) + 1) : null, total = J.isoToJdn(mo.e) - J.isoToJdn(mo.s) + 1;
+      return Object.keys(b).map(id => {
+        const cat = db.categories.find(c => c.id === Number(id) && c.kind === 'expense'); if (!cat || !(b[id] > 0)) return null;
+        const spent = mo.byCat.get(cat.id) || 0, proj = live ? spent / days * total : spent;
+        return { cat: cat.id, budget: b[id], spent, pct: spent / b[id], proj, projOver: live && proj > b[id] * 1.02 && spent <= b[id] };
+      }).filter(Boolean).sort((a, b) => b.pct - a.pct);
+    }
+
+    function suggestBudgets(ms, ym = nowYM()) {
+      const h = hist(ms, ym).slice(-3); if (!h.length) return {};
+      const cats = new Set(); h.forEach(x => x.byCat.forEach((v, k) => cats.add(k)));
+      const out = {}, step = 10 ** Math.max(0, String(Math.round(mean(h.map(x => x.exp)))).length - 3);
+      cats.forEach(k => { const a = mean(h.map(x => x.byCat.get(k) || 0)) * 0.95; if (a > 0) out[k] = Math.max(step, Math.round(a / step) * step); });
+      return out;
+    }
+
+    /* نمره‌ی سلامت مالی ۰ تا ۱۰۰ با توضیح هر بخش */
+    function health(ms, ym = nowYM()) {
+      const h = ms.filter(x => x.count > 0).slice(-3), items = [], target = (db.saveTarget || 20) / 100;
+      const inc3 = sum(h.map(x => x.inc)), exp3 = sum(h.map(x => x.exp));
+      if (h.length && inc3 > 0) {
+        const r = (inc3 - exp3) / inc3, sc = r <= 0 ? 0 : clamp(r / target) * 100;
+        items.push({ key: 'save', name: 'نرخ پس‌انداز', w: 30, score: sc, value: `${fa(Math.round(r * 100))}٪`, text: r >= target ? `از هدف ${fa(Math.round(target * 100))}٪ بالاتر است.` : r > 0 ? `کمتر از هدف ${fa(Math.round(target * 100))}٪ است؛ فاصله ${fa(Math.round((target - r) * 100))} درصد.` : 'هزینه‌ها از درآمد بیشتر بوده است.' });
+      }
+      const cur = ms[ms.length - 1], base = hist(ms, ym).slice(-3), mexp = base.length ? mean(base.map(x => x.exp)) : (cur ? cur.exp : 0);
+      const cash = [...Store.balances().values()].reduce((a, v) => a + (v > 0 ? v : 0), 0);
+      if (mexp > 0) { const rw = cash / mexp, sc = clamp(rw / 6) * 100; items.push({ key: 'runway', name: 'صندوق اضطراری', w: 25, score: sc, value: `${fa(Math.round(rw * 10) / 10).replace('.', '٫')} ماه`, text: rw >= 6 ? 'موجودی برای بیش از ۶ ماه هزینه کافی است.' : rw >= 3 ? 'در محدوده‌ی قابل قبول (۳ تا ۶ ماه) است.' : 'کمتر از ۳ ماه هزینه را پوشش می‌دهد.' }); }
+      const hh = hist(ms, ym).slice(-6);
+      if (hh.length >= 3) { const m = mean(hh.map(x => x.exp)), cv = m > 0 ? std(hh.map(x => x.exp)) / m : 0, sc = (1 - clamp(cv / 0.5)) * 100; items.push({ key: 'stable', name: 'ثبات هزینه‌ها', w: 15, score: sc, value: `±${fa(Math.round(cv * 100))}٪`, text: cv <= 0.15 ? 'هزینه‌ها از ماهی به ماه دیگر پایدارند.' : cv <= 0.3 ? 'نوسان هزینه متوسط است.' : 'هزینه‌ها نوسان زیادی دارند و برنامه‌ریزی را سخت می‌کنند.' }); }
+      if (cur && cur.exp > 0) {
+        const top = [...cur.byCat.values()].sort((a, b) => b - a)[0] || 0, sh = top / cur.exp, sc = (1 - clamp((sh - 0.3) / 0.4)) * 100;
+        items.push({ key: 'mix', name: 'تنوع هزینه‌ها', w: 10, score: sc, value: `${fa(Math.round(sh * 100))}٪ بزرگ‌ترین دسته`, text: sh <= 0.3 ? 'هزینه‌ها بین دسته‌ها متعادل پخش شده.' : sh <= 0.5 ? 'یک دسته سهم نسبتاً زیادی دارد.' : 'یک دسته بیشتر از نیمی از هزینه‌ها را می‌گیرد.' });
+      }
+      const bs = cur ? budgetStatus(cur, isCur(cur, ym)) : [];
+      if (bs.length) { const ok = bs.filter(x => x.pct <= 1).length / bs.length; items.push({ key: 'budget', name: 'پایبندی به بودجه', w: 20, score: ok * 100, value: `${fa(bs.filter(x => x.pct <= 1).length)} از ${fa(bs.length)} دسته`, text: ok === 1 ? 'همه‌ی دسته‌ها در چارچوب بودجه‌اند.' : `${fa(bs.filter(x => x.pct > 1).length)} دسته از بودجه گذشته است.` }); }
+      if (!items.length) return null;
+      const wt = sum(items.map(x => x.w)), total = Math.round(sum(items.map(x => x.score * x.w)) / wt);
+      const level = total >= 80 ? ['عالی', 'good'] : total >= 65 ? ['خوب', 'good'] : total >= 50 ? ['متوسط', 'info'] : total >= 35 ? ['ضعیف', 'warn'] : ['بحرانی', 'bad'];
+      return { total, label: level[0], tone: level[1], items, weakest: [...items].sort((a, b) => a.score - b.score)[0] };
+    }
+
+    return { clamp, sum, mean, std, slope, nowYM, months, isCur, hist, forecast, fixedCosts, anomalies, budgetStatus, suggestBudgets, health };
+  })();
+
   /* ---------- خروجی Excel و PDF ---------- */
   const TYPE_FA = { income: 'درآمد', expense: 'هزینه', invest: 'سرمایه‌گذاری', transfer: 'انتقال' };
   const TYPE_CLR = { income: '059669', expense: 'E11D48', invest: '2563EB', transfer: '64748B' };
@@ -1854,7 +1994,7 @@ const Charts = (() => {
     return { ty, date: jdate(t.date), iso: t.date, type: TYPE_FA[ty], cat: txCatName(t), acc: accOf(t.account).name, to: t.toAccount ? accOf(t.toAccount).name : '', mem: m ? m.name : '', note: t.note || '', tags: (t.tags || []).map(g => '#' + g).join(' '), amount: Number(t.amount) || 0 };
   });
   const exTx = () => { const list = filteredTx(); return { list, title: 'گزارش تراکنش‌ها', sub: `${fa(list.length)} تراکنش · بر اساس فیلتر فعلی`, name: `finora-transactions-${jfile()}` }; };
-  const exMonth = () => { const { y, m } = ui.cur, [s, e] = J.range(y, m), list = Store.inRange(s, e); return { list, title: `گزارش ماهانه ${mlabel(y, m)}`, sub: `${fa(list.length)} تراکنش`, name: `finora-${y}-${String(m).padStart(2, '0')}` }; };
+  const exMonth = () => { const { y, m } = ui.cur, [s, e] = J.range(y, m), list = Store.inRange(s, e); return { list, ym: { y, m }, range: [s, e], title: `گزارش ماهانه ${mlabel(y, m)}`, sub: `${fa(list.length)} تراکنش`, name: `finora-${y}-${String(m).padStart(2, '0')}` }; };
   const portData = () => {
     const P = Store.portfolio(), val = a => a.value != null ? a.value : a.cost;
     const open = P.filter(a => a.open), closed = P.filter(a => !a.open && Math.abs(a.realized) > 0.5);
@@ -1862,6 +2002,146 @@ const Charts = (() => {
     return { P, open, closed, val, total: open.reduce((x, a) => x + val(a), 0), cost: open.reduce((x, a) => x + a.cost, 0), pl: priced.reduce((x, a) => x + a.pl, 0), realized: P.reduce((x, a) => x + a.realized, 0) };
   };
   const catGroups = (list, type) => { const g = Store.group(list, type, t => t.category), tot = g.reduce((a, r) => a + r.value, 0); return g.map(r => ({ name: catOf(r.key).name, count: r.count, value: r.value, p: pct(r.value, tot) })); };
+
+  /* --- تحلیل خودکار و پیشنهادهای مدیریتی (کاملاً روی همین دستگاه، بدون ارسال داده) --- */
+  function analyze(o) {
+    const list = o.list, T = Store.totals(list), M = v => `${fmtS(Math.abs(Math.round(v)))} ${db.currency}`, P = v => `${fa(Math.round(v * 100))}٪`;
+    const D = v => fa(Math.round(v * 10) / 10).replace('.', '٫'), A = { facts: [], insights: [], tips: [] }, add = (tone, text) => A.insights.push({ tone, text });
+    const dates = list.map(t => t.date).sort(), s0 = o.range ? o.range[0] : dates[0], e0 = o.range ? o.range[1] : dates[dates.length - 1], today = J.todayIso();
+    const live = o.range && today >= s0 && today <= e0, endEff = live ? today : e0;
+    const days = Math.max(1, J.isoToJdn(endEff) - J.isoToJdn(s0) + 1), total = Math.max(1, J.isoToJdn(e0) - J.isoToJdn(s0) + 1), left = total - days;
+    const exps = list.filter(t => t.type === 'expense'), byCat = Store.group(list, 'expense', t => t.category);
+    const perDay = T.exp / days, monthly = perDay * 30, rate = T.inc > 0 ? T.net / T.inc : null;
+    const cash = [...Store.balances().values()].reduce((a, v) => a + (v > 0 ? v : 0), 0), runway = monthly > 0 ? cash / monthly : null;
+
+    A.facts.push(['میانگین هزینه‌ی روزانه', M(perDay)]);
+    if (rate != null) A.facts.push(['نرخ پس‌انداز', `${fa(Math.round(rate * 100))}٪`]);
+    if (exps.length) { const big = exps.reduce((a, t) => t.amount > a.amount ? t : a, exps[0]); A.facts.push([`بزرگ‌ترین هزینه — ${catOf(big.category).name}`, M(big.amount)]); }
+    if (live && left > 0) A.facts.push(['پیش‌بینی هزینه تا پایان دوره', M(perDay * total)]);
+    if (runway != null) A.facts.push(['پوشش هزینه با موجودی حساب‌ها', `${D(runway)} ماه`]);
+
+    /* نرخ پس‌انداز */
+    if (rate != null) {
+      if (rate >= 0.2) add('good', `نرخ پس‌انداز ${P(rate)} است؛ بالاتر از هدف رایج ۲۰٪.`);
+      else if (rate >= 0.05) add('info', `نرخ پس‌انداز ${P(rate)} است؛ هدف رایج ۲۰٪ درآمد است.`);
+      else if (rate >= 0) add('warn', `نرخ پس‌انداز فقط ${P(rate)} است و تقریباً همه‌ی درآمد خرج شده.`);
+      else add('bad', `هزینه‌ها ${M(-T.net)} بیشتر از درآمد بوده است.`);
+    } else if (T.exp > 0) add('warn', 'در این بازه درآمدی ثبت نشده؛ نرخ پس‌انداز قابل محاسبه نیست.');
+
+    /* تمرکز هزینه */
+    if (byCat.length && T.exp > 0) {
+      const top = byCat[0], sh = top.value / T.exp;
+      add(sh >= 0.4 ? 'warn' : 'info', `بیشترین هزینه مربوط به «${catOf(top.key).name}» است: ${M(top.value)} (${P(sh)} از کل هزینه‌ها).`);
+    }
+
+    /* مقایسه با ماه قبل */
+    if (o.ym) {
+      const pm = J.addMonth(o.ym.y, o.ym.m, -1), [ps, pe] = J.range(pm.y, pm.m), pl = Store.inRange(ps, pe), PT = Store.totals(pl);
+      if (PT.count && PT.exp > 0) {
+        const d = (T.exp - PT.exp) / PT.exp;
+        if (Math.abs(d) >= 0.1) add(d > 0 ? 'warn' : 'good', `هزینه‌ها نسبت به ${J.MONTHS[pm.m - 1]} ${P(Math.abs(d))} ${d > 0 ? 'بیشتر' : 'کمتر'} شده است (${M(PT.exp)} ← ${M(T.exp)}).`);
+        else add('info', `هزینه‌ها نسبت به ${J.MONTHS[pm.m - 1]} تقریباً ثابت مانده است.`);
+        const pg = new Map(Store.group(pl, 'expense', t => t.category).map(r => [r.key, r.value]));
+        const up = byCat.map(r => ({ key: r.key, d: r.value - (pg.get(r.key) || 0) })).sort((a, b) => b.d - a.d)[0];
+        if (up && up.d > 0 && up.d >= PT.exp * 0.05) add('warn', `بیشترین افزایش نسبت به ماه قبل در «${catOf(up.key).name}» بوده: ${M(up.d)} بیشتر.`);
+      }
+      if (PT.count && PT.inc > 0 && T.inc > 0) { const di = (T.inc - PT.inc) / PT.inc; if (Math.abs(di) >= 0.1) add(di > 0 ? 'good' : 'warn', `درآمد نسبت به ماه قبل ${P(Math.abs(di))} ${di > 0 ? 'بیشتر' : 'کمتر'} شده است.`); }
+    }
+
+    /* تراکنش‌های غیرعادی */
+    if (exps.length >= 8) {
+      const sorted = exps.map(t => t.amount).sort((a, b) => a - b), med = sorted[Math.floor(sorted.length / 2)];
+      const odd = exps.filter(t => t.amount >= med * 3 && t.amount >= T.exp * 0.1).sort((a, b) => b.amount - a.amount).slice(0, 3);
+      if (odd.length) add('info', `هزینه‌های بزرگ‌تر از معمول: ${odd.map(t => `${catOf(t.category).name} (${M(t.amount)}، ${jdate(t.date)})`).join('، ')}.`);
+    }
+
+    /* الگوی روزهای هفته */
+    if (exps.length >= 10) {
+      const wd = new Array(7).fill(0); exps.forEach(t => { wd[J.weekday(t.date)] += t.amount; });
+      const mx = wd.indexOf(Math.max(...wd)), sh = wd[mx] / T.exp;
+      if (sh >= 0.25) add('info', `بیشترین خرج در روزهای «${J.WEEK[mx]}» انجام می‌شود (${P(sh)} از هزینه‌ها).`);
+    }
+
+    /* سهم اعضا */
+    if (db.members.length > 1 && T.exp > 0) {
+      const g = Store.group(list, 'expense', t => t.member || ''), top = g[0], mm = top && memOf(top.key);
+      if (mm && g.length > 1) add('info', `بیشترین هزینه را «${mm.name}» داشته: ${M(top.value)} (${P(top.value / T.exp)}).`);
+    }
+
+    /* سرمایه‌گذاری */
+    const PD = portData();
+    if (PD.open.length && PD.cost > 0) {
+      const r = PD.pl / PD.cost;
+      add(PD.pl >= 0 ? 'good' : 'warn', `پرتفوی سرمایه‌گذاری ${PD.pl >= 0 ? 'در سود' : 'در زیان'} است: ${M(PD.pl)} (${P(Math.abs(r))} از سرمایه‌ی واردشده).`);
+    }
+
+    /* صندوق اضطراری */
+    if (runway != null) add(runway < 1 ? 'bad' : runway < 3 ? 'warn' : runway >= 6 ? 'good' : 'info', `مجموع موجودی حساب‌ها حدود ${D(runway)} ماه از هزینه‌ی جاری را پوشش می‌دهد (توصیه‌ی رایج: ۳ تا ۶ ماه).`);
+
+    /* تحلیل عمیق: روند، ناهنجاری، بودجه، هزینه‌های ثابت */
+    const ym0 = o.ym || (() => { const j = J.fromIso(e0); return { y: j.y, m: j.m }; })(), ms12 = Eng.months(12, ym0), mo0 = ms12[ms12.length - 1];
+    A.ms = ms12; A.mo = mo0; A.ym = ym0; A.live = live;
+    A.F = Eng.forecast(ms12, ym0); A.H = Eng.health(ms12, ym0); A.fixed = Eng.fixedCosts(ms12.slice(-6)); A.anoms = Eng.anomalies(ms12, mo0); A.bs = Eng.budgetStatus(mo0, live);
+    A.anoms.slice(0, 3).forEach(a => add('warn', `«${catOf(a.cat).name}» ${M(a.v)} بوده؛ حدود ${M(a.extra)} بیشتر از میانگین ماه‌های قبل (${M(a.mean)}) و خارج از الگوی معمول است.`));
+    const over = A.bs.filter(x => x.pct > 1), risk = A.bs.filter(x => x.projOver);
+    if (over.length) add('bad', `از بودجه‌ی ${over.slice(0, 3).map(x => `«${catOf(x.cat).name}»`).join('، ')} گذشته‌ای (${M(over.reduce((a, x) => a + x.spent - x.budget, 0))} اضافه).`);
+    if (risk.length) add('warn', `با روند فعلی در ${risk.slice(0, 3).map(x => `«${catOf(x.cat).name}»`).join('، ')} تا پایان ماه از بودجه می‌گذری.`);
+    if (A.bs.length && !over.length && !risk.length) add('good', 'همه‌ی دسته‌های دارای بودجه در چارچوب‌اند.');
+    if (A.F) add('info', `پیش‌بینی ماه بعد: هزینه حدود ${M(A.F.exp)} و درآمد حدود ${M(A.F.inc)} (${A.F.net >= 0 ? 'مازاد' : 'کسری'} ${M(A.F.net)}).`);
+    const fxTot = A.fixed.reduce((a, x) => a + x.amount, 0);
+    if (fxTot > 0 && T.exp > 0 && fxTot / (T.exp || 1) >= 0.5 && !o.range === false) add('info', `حدود ${P(Math.min(1, fxTot / T.exp))} از هزینه‌ها ثابت و تکراری است.`);
+
+    /* پیشنهادهای مدیریتی */
+    if (T.inc > 0 && rate < 0.2) A.tips.push(`برای رسیدن به پس‌انداز ۲۰٪ (${M(T.inc * 0.2)}) باید هزینه‌ها حدود ${M(Math.max(0, T.exp - T.inc * 0.8))} کمتر باشد.`);
+    byCat.slice(0, 2).forEach(r => { if (T.exp > 0 && r.value / T.exp >= 0.15) A.tips.push(`کاهش ۱۰٪ در «${catOf(r.key).name}» حدود ${M(r.value * 0.1)} در این بازه صرفه‌جویی ایجاد می‌کند.`); });
+    if (live && left > 0 && T.inc > 0 && perDay * total > T.inc) A.tips.push(`با روند فعلی، هزینه‌ی این ماه به ${M(perDay * total)} می‌رسد که از درآمد بیشتر است. سقف روزانه‌ی پیشنهادی برای ${fa(left)} روز باقی‌مانده: ${M(Math.max(0, (T.inc - T.exp) / left))}.`);
+    if (runway != null && runway < 3) A.tips.push(`اول یک صندوق اضطراری بساز؛ هدف ۳ ماه هزینه حدود ${M(monthly * 3)} است.`);
+    if (byCat.length && T.exp > 0 && byCat[0].value / T.exp >= 0.4) A.tips.push(`برای «${catOf(byCat[0].key).name}» یک سقف ماهانه تعیین کن، چون سهم زیادی از هزینه‌هاست.`);
+    if (!A.tips.length) A.tips.push('الگوی مالی این بازه متعادل است؛ همین روند را ادامه بده و هر ماه گزارش را مقایسه کن.');
+    if (!Object.keys(db.budgets || {}).length && byCat.length) A.tips.push(`برای دسته‌های پرهزینه (مثل «${catOf(byCat[0].key).name}») بودجه‌ی ماهانه تعیین کن؛ از صفحه‌ی «تحلیل» گزینه‌ی «پیشنهاد خودکار بودجه» را بزن.`);
+    if (A.anoms.length) A.tips.push(`هزینه‌ی «${catOf(A.anoms[0].cat).name}» از الگوی معمول بالاتر رفته؛ تراکنش‌های آن را مرور کن و ببین کدام قابل حذف یا به‌تعویق‌انداختن است.`);
+    if (fxTot > 0 && T.exp > 0 && fxTot / T.exp >= 0.6) A.tips.push('بیشتر هزینه‌هایت ثابت است؛ برای صرفه‌جویی، قراردادهای تکراری (اشتراک‌ها، اینترنت، بیمه، اجاره) را بازبینی یا مذاکره کن.');
+    A.tips = A.tips.slice(0, 6);
+    return A;
+  }
+  const TONE = { good: ['مثبت', '059669', 'ECFDF5'], warn: ['هشدار', 'D97706', 'FFFBEB'], bad: ['نگران‌کننده', 'E11D48', 'FFF1F2'], info: ['اطلاع', '2563EB', 'EFF6FF'] };
+  const AN_NOTE = 'تحلیل‌ها به‌صورت خودکار و فقط بر اساس داده‌های ثبت‌شده‌ی همین برنامه ساخته می‌شود و جایگزین مشاوره‌ی مالی حرفه‌ای نیست.';
+
+  /* ---------- داده‌ی تحلیل عمیق برای خروجی‌ها ---------- */
+  const GLOSS = [
+    ['نمره‌ی سلامت مالی', 'عددی از ۰ تا ۱۰۰ که از ترکیب نرخ پس‌انداز، صندوق اضطراری، ثبات هزینه‌ها، تنوع هزینه‌ها و پایبندی به بودجه ساخته می‌شود. بالای ۸۰ عالی و زیر ۳۵ بحرانی است.'],
+    ['نرخ پس‌انداز', '(درآمد − هزینه) ÷ درآمد. نشان می‌دهد چند درصد از درآمد باقی مانده است. هدف رایج ۲۰٪ است و در تنظیمات قابل تغییر است.'],
+    ['صندوق اضطراری', 'مجموع موجودی حساب‌های مثبت ÷ میانگین هزینه‌ی ماهانه. نشان می‌دهد اگر درآمد قطع شود چند ماه دوام می‌آوری. ۳ تا ۶ ماه توصیه می‌شود.'],
+    ['ثبات هزینه‌ها', 'هرچه هزینه‌ی ماهانه کمتر نوسان داشته باشد، برنامه‌ریزی و پیش‌بینی ساده‌تر است. با ضریب تغییرات (انحراف معیار ÷ میانگین) سنجیده می‌شود.'],
+    ['هزینه‌ی ثابت احتمالی', 'هزینه‌ای که در دست‌کم ۳ ماه با مبلغ نزدیک به هم و دسته‌ی مشابه تکرار شده (مثل اجاره، قسط، اشتراک). خودکار تشخیص داده می‌شود و ممکن است دقیق نباشد.'],
+    ['غیرعادی', 'دسته‌ای که هزینه‌ی این ماهش از میانگین ماه‌های قبل به‌طور محسوس بیشتر است (حدود ۱٫۵ برابر انحراف معیار یا بیشتر) و حداقل ۵٪ از کل هزینه‌ی ماه را تشکیل می‌دهد.'],
+    ['پیش‌بینی ماه بعد', 'میانگین وزنی ۳ ماه کامل اخیر (ماه جدیدتر وزن بیشتر) به‌اضافه‌ی نصف روند رشد یا کاهش. تقریبی است و رویدادهای غیرمنتظره را در نظر نمی‌گیرد.'],
+    ['بودجه', 'سقف ماهانه‌ای که خودت برای هر دسته تعیین کرده‌ای. «پیش‌بینی عبور» یعنی با سرعت خرج فعلی تا پایان ماه از سقف می‌گذری.']
+  ];
+  function deepData(o, AN) {
+    const list = o.list, ms = AN.ms, mo = AN.mo, isMonth = !!o.ym;
+    const prev = isMonth ? ms[ms.length - 2] : null, h6 = Eng.hist(ms, AN.ym).slice(-6), bud = db.budgets || {};
+    const g = Store.group(list, 'expense', t => t.category), tot = g.reduce((a, r) => a + r.value, 0);
+    const cats = g.map(r => {
+      const c = catOf(r.key), pv = prev ? (prev.byCat.get(r.key) || 0) : null, av = h6.length ? Eng.mean(h6.map(x => x.byCat.get(r.key) || 0)) : null, b = isMonth ? bud[r.key] || null : null;
+      return { id: r.key, name: c.name, count: r.count, value: r.value, share: tot ? r.value / tot : 0, prev: pv, change: pv ? (r.value - pv) / pv : null, avg: av, budget: b, bpct: b ? r.value / b : null, odd: AN.anoms.some(a => a.cat === r.key) };
+    });
+    const top = list.filter(t => t.type === 'expense').sort((a, b) => b.amount - a.amount).slice(0, 10);
+    const wd = new Array(7).fill(0), wc = new Array(7).fill(0); list.filter(t => t.type === 'expense').forEach(t => { const k = J.weekday(t.date); wd[k] += t.amount; wc[k]++; });
+    const trend = ms.slice(-6).map((x, i, a) => ({ ...x, rate: x.inc > 0 ? (x.inc - x.exp) / x.inc : null, chg: i > 0 && a[i - 1].exp > 0 ? (x.exp - a[i - 1].exp) / a[i - 1].exp : null }));
+    return { cats, top, wd, wc, trend, isMonth, totExp: tot };
+  }
+  function narrative(o, AN) {
+    const T = Store.totals(o.list), M = v => `${fmtS(Math.abs(Math.round(v)))} ${db.currency}`, P = v => `${fa(Math.round(v * 100))}٪`, out = [];
+    const per = o.ym ? `${J.MONTHS[o.ym.m - 1]} ${fa(o.ym.y)}` : 'بازه‌ی انتخاب‌شده';
+    out.push(`در ${per}، مجموع درآمد ${M(T.inc)} و مجموع هزینه ${M(T.exp)} بوده و ${T.net >= 0 ? 'مازاد' : 'کسری'} ${M(T.net)} ثبت شده است${T.inc > 0 ? ` (نرخ پس‌انداز ${P(T.net / T.inc)})` : ''}.`);
+    const g = Store.group(o.list, 'expense', t => t.category);
+    if (g.length && T.exp > 0) out.push(`بزرگ‌ترین بخش هزینه «${catOf(g[0].key).name}» با سهم ${P(g[0].value / T.exp)} است${g[1] ? ` و بعد از آن «${catOf(g[1].key).name}» قرار دارد` : ''}.`);
+    if (o.ym && AN.ms.length > 1) { const pv = AN.ms[AN.ms.length - 2]; if (pv.exp > 0) { const d = (T.exp - pv.exp) / pv.exp; out.push(`هزینه‌ها نسبت به ماه قبل ${Math.abs(d) < 0.03 ? 'تقریباً بدون تغییر' : `${P(Math.abs(d))} ${d > 0 ? 'افزایش' : 'کاهش'}`} داشته‌اند.`); } }
+    if (AN.H) out.push(`نمره‌ی سلامت مالی ${fa(AN.H.total)} از ۱۰۰ (${AN.H.label}) است و ضعیف‌ترین بخش «${AN.H.weakest.name}» می‌باشد.`);
+    if (AN.F) out.push(`با روند ماه‌های اخیر، هزینه‌ی ماه آینده حدود ${M(AN.F.exp)} و درآمد حدود ${M(AN.F.inc)} پیش‌بینی می‌شود.`);
+    return out.join(' ');
+  }
 
   /* --- Excel (ExcelJS؛ فقط هنگام استفاده بارگذاری می‌شود) --- */
   let xlPromise = null;
@@ -1911,6 +2191,43 @@ const Charts = (() => {
         g.forEach(x => { r++; body(s1, r, [x.name, x.count, x.value, x.p / 100], [null, '#,##0', NUM, '0%'], [null, null, clr, null]); });
       });
 
+      /* برگه‌ی تحلیل */
+      const AN = analyze(o), sa = wb.addWorksheet('تحلیل', { views: [{ rightToLeft: true, showGridLines: false }] });
+      sa.columns = [{ width: 18 }, { width: 100 }];
+      title(sa, 2);
+      let ra = 4;
+      const sec = (t, clr) => { sa.mergeCells(ra, 1, ra, 2); const c = sa.getCell(ra, 1); c.value = t; c.font = { name: FONT, bold: true, size: 12, color: { argb: 'FF' + clr } }; c.alignment = { horizontal: 'right' }; sa.getRow(ra).height = 24; ra++; };
+      const line2 = (a, b, clr, bg) => { const row = sa.getRow(ra); [a, b].forEach((v, i) => { const c = row.getCell(i + 1); c.value = v; c.font = { name: FONT, size: 11, bold: i === 0, color: { argb: 'FF' + (i === 0 && clr ? clr : '0F172A') } }; c.alignment = { horizontal: 'right', vertical: 'middle', wrapText: true }; c.border = box; if (bg) c.fill = fill(bg); }); row.height = Math.max(22, Math.ceil(String(b).length / 90) * 20); ra++; };
+      sa.getColumn(1).width = 30;
+      const DD = deepData(o, AN), NUMT = v => `${fmtS(v)} ${db.currency}`;
+      sec('خلاصه‌ی مدیریتی', '4F46E5'); { const txt = narrative(o, AN); sa.mergeCells(ra, 1, ra, 2); const c = sa.getCell(ra, 1); c.value = txt; c.font = { name: FONT, size: 11 }; c.alignment = { wrapText: true, horizontal: 'right', vertical: 'top' }; c.fill = fill('F8FAFC'); c.border = box; sa.getRow(ra).height = Math.max(60, Math.ceil(txt.length / 95) * 22); ra++; }
+      if (AN.H) { ra++; sec(`نمره‌ی سلامت مالی: ${fa(AN.H.total)} از ۱۰۰ (${AN.H.label})`, TONE[AN.H.tone][1]); AN.H.items.forEach(x => line2(`${x.name} (${x.value})`, x.text, x.score >= 70 ? '059669' : x.score >= 40 ? 'D97706' : 'E11D48', x.score >= 70 ? 'ECFDF5' : x.score >= 40 ? 'FFFBEB' : 'FFF1F2')); }
+      ra++; sec('شاخص‌های کلیدی', '4F46E5'); AN.facts.forEach(([k, v]) => line2(k, v));
+      if (AN.F) { ra++; sec('پیش‌بینی ماه بعد', '4F46E5'); line2('هزینه', `${NUMT(AN.F.exp)} (بازه‌ی محتمل ${fmt(AN.F.expLo)} تا ${fmt(AN.F.expHi)})`); line2('درآمد', NUMT(AN.F.inc)); line2(AN.F.net >= 0 ? 'مازاد' : 'کسری', NUMT(AN.F.net)); }
+      if (AN.fixed.length) { ra++; sec('هزینه‌های ثابت احتمالی', '4F46E5'); AN.fixed.forEach(x => line2(x.note || catOf(x.cat).name, `${NUMT(x.amount)} در ماه · ${fa(x.months)} ماه تکرار`)); }
+      ra++; sec('یافته‌ها', '4F46E5'); AN.insights.forEach(x => line2(TONE[x.tone][0], x.text, TONE[x.tone][1], TONE[x.tone][2]));
+      ra++; sec('پیشنهادهای مدیریتی', '4F46E5'); AN.tips.forEach((t, i) => line2(`پیشنهاد ${fa(i + 1)}`, t));
+      ra++; sec('توضیح شاخص‌ها', '4F46E5'); GLOSS.forEach(([k, v]) => line2(k, v));
+      ra++; sa.mergeCells(ra, 1, ra, 2); sa.getCell(ra, 1).value = AN_NOTE; sa.getCell(ra, 1).font = { name: FONT, size: 10, color: { argb: 'FF64748B' } };
+
+      /* برگه‌های روند، دسته‌ها و برترین هزینه‌ها */
+      const st = wb.addWorksheet('روند ماهانه', { views: [{ rightToLeft: true, state: 'frozen', ySplit: 1, showGridLines: false }] });
+      st.columns = [{ width: 18 }, { width: 18 }, { width: 18 }, { width: 18 }, { width: 16 }, { width: 16 }];
+      head(st, 1, ['ماه', 'درآمد', 'هزینه', 'مانده', 'نرخ پس‌انداز', 'تغییر هزینه']);
+      AN.ms.forEach((x, i, a) => { const rate = x.inc > 0 ? (x.inc - x.exp) / x.inc : null, chg = i > 0 && a[i - 1].exp > 0 ? (x.exp - a[i - 1].exp) / a[i - 1].exp : null; body(st, i + 2, [x.full, x.inc, x.exp, x.net, rate, chg], [null, NUM, NUM, NUM, '0%', '0%'], [null, '059669', 'E11D48', x.net >= 0 ? '059669' : 'E11D48', null, chg > 0.03 ? 'E11D48' : chg < -0.03 ? '059669' : null]); });
+      if (DD.cats.length) {
+        const sc = wb.addWorksheet('تحلیل دسته‌ها', { views: [{ rightToLeft: true, state: 'frozen', ySplit: 1, showGridLines: false }] });
+        sc.columns = [{ width: 24 }, { width: 10 }, { width: 18 }, { width: 10 }, { width: 18 }, { width: 12 }, { width: 18 }, { width: 18 }, { width: 14 }, { width: 14 }];
+        head(sc, 1, ['دسته', 'تعداد', 'مبلغ', 'سهم', 'ماه قبل', 'تغییر', 'میانگین ۶ ماه', 'بودجه', 'مصرف بودجه', 'وضعیت']);
+        DD.cats.forEach((x, i) => body(sc, i + 2, [x.name, x.count, x.value, x.share, x.prev, x.change, x.avg, x.budget, x.bpct, x.odd ? 'غیرعادی' : ''], [null, '#,##0', NUM, '0%', NUM, '0%', NUM, NUM, '0%', null], [null, null, 'E11D48', null, null, x.change > 0.03 ? 'E11D48' : x.change < -0.03 ? '059669' : null, null, null, x.bpct > 1 ? 'E11D48' : x.bpct >= 0.8 ? 'D97706' : x.bpct != null ? '059669' : null, x.odd ? 'D97706' : null]));
+      }
+      if (DD.top.length) {
+        const sb = wb.addWorksheet('برترین هزینه‌ها', { views: [{ rightToLeft: true, state: 'frozen', ySplit: 1, showGridLines: false }] });
+        sb.columns = [{ width: 14 }, { width: 22 }, { width: 34 }, { width: 18 }, { width: 18 }];
+        head(sb, 1, ['تاریخ', 'دسته', 'شرح', 'حساب', 'مبلغ']);
+        DD.top.forEach((t, i) => body(sb, i + 2, [jdate(t.date), txCatName(t), t.note || '', accOf(t.account).name, t.amount], ['@', null, null, null, NUM], [null, null, null, null, 'E11D48']));
+      }
+
       /* برگه‌ی تراکنش‌ها */
       const s2 = wb.addWorksheet('تراکنش‌ها', { views: [{ rightToLeft: true, state: 'frozen', ySplit: 1, showGridLines: false }] });
       s2.columns = [{ width: 14 }, { width: 14 }, { width: 15 }, { width: 18 }, { width: 22 }, { width: 18 }, { width: 18 }, { width: 14 }, { width: 34 }, { width: 22 }];
@@ -1953,8 +2270,8 @@ const Charts = (() => {
 
   /* --- PDF: گزارش زیبا با فونت فارسی؛ در پنجره‌ی چاپ «Save as PDF» را بزن --- */
   function reportHTML(o) {
-    const rows = exportRows(o.list), T = Store.totals(o.list), bal = Store.balances(), cur = esc(db.currency), PD = portData();
-    const n = v => `<span class="num">${fmtS(v)}</span>`;
+    const rows = exportRows(o.list), T = Store.totals(o.list), bal = Store.balances(), cur = esc(db.currency), PD = portData(), AN = analyze(o), DD = deepData(o, AN), NAR = narrative(o, AN);
+    const n = v => `<span class="num">${fmtS(v)}</span>`, pc = v => `<bdi dir="ltr">${v < 0 ? '−' : ''}${fa(Math.abs(Math.round(v * 100)))}٪</bdi>`;
     const grp = (h, type, clr) => { const g = catGroups(o.list, type); return g.length ? `<h2>${h}</h2><table><thead><tr><th>دسته</th><th>تعداد</th><th>مبلغ</th><th style="width:30%">سهم</th></tr></thead><tbody>${g.map(x => `<tr><td>${esc(x.name)}</td><td>${fa(x.count)}</td><td>${n(x.value)}</td><td><span class="share" style="width:${Math.max(2, x.p)}%;background:#${clr}"></span> <small>${fa(x.p)}٪</small></td></tr>`).join('')}</tbody></table>` : ''; };
     const kpi = (l, v, c) => `<div class="kpi"><small>${l}</small><b style="color:#${c}">${fmtS(v)}</b><i>${cur}</i></div>`;
     return `<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(o.title)} | Finora</title>
@@ -1985,19 +2302,48 @@ td.a,th.a{text-align:left;white-space:nowrap}
 .share{display:inline-block;height:7px;border-radius:4px;vertical-align:middle;max-width:80%}
 .note{display:block;color:#64748b;font-size:11px}
 .foot{margin-top:22px;padding-top:10px;border-top:1px solid #e2e8f0;color:#94a3b8;font-size:11px;text-align:center}
-@media (max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}body{padding:10px}}
+.ins{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.in{border-right:4px solid;border-radius:12px;padding:9px 12px;font-size:12.5px;break-inside:avoid}
+.in b{margin-left:6px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.facts div{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:8px 12px;break-inside:avoid}
+.facts small{display:block;color:#64748b;font-size:11px}.facts b{font-size:12.5px}
+.tips{margin:0;padding:0 22px 0 0;line-height:2;list-style-type:persian}.tips li{margin-bottom:2px}
+.disc{color:#94a3b8;font-size:11px;margin:8px 0 0}
+.nar{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px 16px;line-height:2.1;margin:0}
+.health{display:flex;gap:16px;align-items:stretch}.hs{flex:none;width:112px;border:6px solid;border-radius:50%;height:112px;display:grid;place-content:center;text-align:center;align-self:center}.hs b{font-size:32px;line-height:1}.hs small{font-size:12px;font-weight:700}
+.hc{flex:1;display:grid;gap:8px}.hct{display:flex;justify-content:space-between;font-size:12.5px}.hct span{color:#64748b}.hb{height:7px;background:#e2e8f0;border-radius:4px;overflow:hidden;margin:3px 0}.hb i{display:block;height:100%;border-radius:4px}.hc small{color:#64748b;font-size:11.5px}
+.gl{margin:0;font-size:12px}.gl dt{font-weight:800;color:#3730a3;margin-top:8px}.gl dd{margin:0;color:#475569}
+@media (max-width:640px){.health{flex-direction:column}.ins,.facts{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}body{padding:10px}}
 @media print{.toolbar{display:none}body{padding:0}}
 </style></head><body>
 <div class="toolbar"><span>برای ذخیره PDF، در پنجره‌ی چاپ مقصد را «Save as PDF» بگذار.</span><button type="button" onclick="window.print()">ذخیره PDF / چاپ</button></div>
 <div class="hero"><h1>${esc(o.title)}</h1><p>${esc(o.sub)} · تاریخ گزارش ${jdate(J.todayIso())}</p></div>
 <div class="kpis">${kpi('درآمد', T.inc, '059669')}${kpi('هزینه', T.exp, 'e11d48')}${kpi('مانده‌ی خالص', T.net, T.net >= 0 ? '059669' : 'e11d48')}${kpi('سرمایه‌گذاری خالص', T.inv, '2563eb')}</div>
-${grp('هزینه‌ها بر اساس دسته', 'expense', 'e11d48')}${grp('درآمدها بر اساس دسته', 'income', '059669')}
+<h2>خلاصه‌ی مدیریتی</h2>
+<p class="nar">${esc(NAR)}</p>
+${AN.H ? `<h2>نمره‌ی سلامت مالی</h2>
+<div class="health"><div class="hs" style="border-color:#${TONE[AN.H.tone][1]};color:#${TONE[AN.H.tone][1]}"><b>${fa(AN.H.total)}</b><small>${esc(AN.H.label)}</small></div><div class="hc">${AN.H.items.map(x => `<div><div class="hct"><b>${esc(x.name)}</b><span>${esc(x.value)}</span></div><div class="hb"><i style="width:${Math.round(x.score)}%;background:#${x.score >= 70 ? '059669' : x.score >= 40 ? 'd97706' : 'e11d48'}"></i></div><small>${esc(x.text)}</small></div>`).join('')}</div></div>` : ''}
+<h2>روند ۶ ماه اخیر</h2>
+<table><thead><tr><th>ماه</th><th class="a">درآمد</th><th class="a">هزینه</th><th class="a">مانده</th><th>نرخ پس‌انداز</th><th>تغییر هزینه</th></tr></thead><tbody>${DD.trend.map(x => `<tr><td>${esc(x.full)}</td><td class="a" style="color:#059669">${n(x.inc)}</td><td class="a" style="color:#e11d48">${n(x.exp)}</td><td class="a" style="color:#${x.net >= 0 ? '059669' : 'e11d48'}">${n(x.net)}</td><td>${x.rate == null ? '—' : fa(Math.round(x.rate * 100)) + '٪'}</td><td>${x.chg == null ? '—' : `<span style="color:#${x.chg > 0.03 ? 'e11d48' : x.chg < -0.03 ? '059669' : '64748b'}">${pc(x.chg)}</span>`}</td></tr>`).join('')}</tbody></table>
+${AN.F ? `<div class="facts" style="margin-top:10px"><div><small>پیش‌بینی هزینه‌ی ماه بعد</small><b>${fmtS(AN.F.exp)} ${cur}</b></div><div><small>پیش‌بینی درآمد</small><b>${fmtS(AN.F.inc)} ${cur}</b></div><div><small>مانده‌ی پیش‌بینی‌شده</small><b style="color:#${AN.F.net >= 0 ? '059669' : 'e11d48'}">${fmtS(AN.F.net)} ${cur}</b></div></div>` : ''}
+<h2>تحلیل خودکار</h2>
+<div class="ins">${AN.insights.map(x => `<div class="in" style="border-color:#${TONE[x.tone][1]};background:#${TONE[x.tone][2]}"><b style="color:#${TONE[x.tone][1]}">${TONE[x.tone][0]}</b> ${esc(x.text)}</div>`).join('')}</div>
+${AN.facts.length ? `<div class="facts">${AN.facts.map(([k, v]) => `<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div>` : ''}
+<h2>پیشنهادهای مدیریتی</h2>
+<ol class="tips">${AN.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ol>
+<p class="disc">${AN_NOTE}</p>
+${DD.cats.length ? `<h2>تحلیل دسته‌های هزینه</h2><table><thead><tr><th>دسته</th><th class="a">مبلغ</th><th>سهم</th><th class="a">ماه قبل</th><th>تغییر</th><th class="a">میانگین ۶ ماه</th><th>بودجه</th></tr></thead><tbody>${DD.cats.map(x => `<tr><td>${esc(x.name)}${x.odd ? ' <span class="badge" style="background:#d97706">غیرعادی</span>' : ''}<span class="note">${fa(x.count)} تراکنش</span></td><td class="a">${n(x.value)}</td><td>${fa(Math.round(x.share * 100))}٪</td><td class="a">${x.prev == null ? '—' : n(x.prev)}</td><td>${x.change == null ? '—' : `<span style="color:#${x.change > 0.03 ? 'e11d48' : x.change < -0.03 ? '059669' : '64748b'}">${pc(x.change)}</span>`}</td><td class="a">${x.avg == null ? '—' : n(x.avg)}</td><td>${x.budget ? `<span style="color:#${x.bpct > 1 ? 'e11d48' : x.bpct >= 0.8 ? 'd97706' : '059669'}">${fa(Math.round(x.bpct * 100))}٪</span><span class="note">از ${fmtS(x.budget)}</span>` : '—'}</td></tr>`).join('')}</tbody></table>` : ''}${grp('درآمدها بر اساس دسته', 'income', '059669')}
+${AN.fixed.length ? `<h2>هزینه‌های ثابت احتمالی <small style="font-weight:400;color:#94a3b8">(تکرارشونده در ۳ ماه یا بیشتر)</small></h2><table><thead><tr><th>هزینه</th><th class="a">مبلغ ماهانه</th><th>ماه‌های تکرار</th></tr></thead><tbody>${AN.fixed.map(x => `<tr><td>${esc(x.note || catOf(x.cat).name)}<span class="note">${esc(catOf(x.cat).name)}</span></td><td class="a">${n(x.amount)}</td><td>${fa(x.months)}</td></tr>`).join('')}</tbody></table>` : ''}
+${DD.top.length ? `<h2>۱۰ هزینه‌ی بزرگ</h2><table><thead><tr><th>تاریخ</th><th>دسته / شرح</th><th>حساب</th><th class="a">مبلغ</th></tr></thead><tbody>${DD.top.map(t => `<tr><td style="white-space:nowrap">${jdate(t.date)}</td><td>${esc(txCatName(t))}${t.note ? `<span class="note">${esc(t.note)}</span>` : ''}</td><td>${esc(accOf(t.account).name)}</td><td class="a" style="color:#e11d48">${n(t.amount)}</td></tr>`).join('')}</tbody></table>` : ''}
+${DD.wd.some(v => v > 0) ? `<h2>الگوی هزینه در روزهای هفته</h2><table><thead><tr><th>روز</th><th>تعداد</th><th class="a">مجموع</th><th style="width:34%">سهم</th></tr></thead><tbody>${DD.wd.map((v, k) => ({ v, k })).filter(x => x.v > 0 || DD.wc[x.k]).map(x => `<tr><td>${J.WEEK[x.k]}</td><td>${fa(DD.wc[x.k])}</td><td class="a">${n(x.v)}</td><td><span class="share" style="width:${Math.max(2, Math.round(x.v / (DD.totExp || 1) * 100))}%;background:#6366f1"></span> <small>${fa(Math.round(x.v / (DD.totExp || 1) * 100))}٪</small></td></tr>`).join('')}</tbody></table>` : ''}
 ${db.accounts.length ? `<h2>موجودی حساب‌ها <small style="font-weight:400;color:#94a3b8">(بر اساس همه‌ی تراکنش‌ها تا امروز)</small></h2><table><thead><tr><th>حساب</th><th class="a">موجودی</th></tr></thead><tbody>${db.accounts.map(a => `<tr><td>${esc(a.name)}</td><td class="a">${n(bal.get(a.id) || 0)}</td></tr>`).join('')}</tbody></table>` : ''}
 ${PD.P.length ? `<h2>پرتفوی سرمایه‌گذاری <small style="font-weight:400;color:#94a3b8">(وضعیت فعلی همه‌ی دارایی‌ها)</small></h2>
 <div class="kpis">${kpi('ارزش فعلی دارایی‌ها', PD.total, '4f46e5')}${kpi('سرمایه‌ی واردشده', PD.cost, '0f172a')}${kpi('سود و زیان', PD.pl, PD.pl >= 0 ? '059669' : 'e11d48')}${kpi('سود تحقق‌یافته', PD.realized, PD.realized >= 0 ? '059669' : 'e11d48')}</div>
 <table><thead><tr><th>دارایی</th><th>مقدار</th><th class="a">میانگین خرید</th><th class="a">بهای تمام‌شده</th><th class="a">ارزش فعلی</th><th class="a">سود و زیان</th></tr></thead><tbody>${[...PD.open, ...PD.closed].map(a => { const live = a.open && a.value != null, c = (live ? a.pl : a.realized) >= 0 ? '059669' : 'e11d48'; return `<tr><td>${esc(a.name)}<span class="note">${esc(a.kind.name)}${a.open ? '' : ' · فروخته‌شده'}</span></td><td>${a.tracked && a.open ? `${fa(+a.qty.toFixed(6))} ${esc(a.kind.unit)}` : '—'}</td><td class="a">${a.avg != null ? n(a.avg) : '—'}</td><td class="a">${a.open ? n(a.cost) : '—'}</td><td class="a">${a.open ? n(PD.val(a)) : '—'}</td><td class="a" style="color:#${c}">${live ? `${n(a.pl)}${a.plPct != null ? ` <small>(${fa(Math.round(a.plPct * 100))}٪)</small>` : ''}` : a.open ? '<small style="color:#94a3b8">قیمت ثبت نشده</small>' : `${n(a.realized)} <small>(تحقق‌یافته)</small>`}</td></tr>`; }).join('')}</tbody></table>` : ''}
 <h2>فهرست تراکنش‌ها</h2>
 <table><thead><tr><th>تاریخ</th><th>نوع</th><th>دسته / شرح</th><th>حساب</th><th>عضو</th><th class="a">مبلغ</th></tr></thead><tbody>${rows.map(x => `<tr><td style="white-space:nowrap">${x.date}</td><td><span class="badge" style="background:#${TYPE_CLR[x.ty]}">${x.type}</span></td><td>${esc(x.cat)}${x.note ? `<span class="note">${esc(x.note)}</span>` : ''}</td><td>${esc(x.acc)}${x.to ? ` ← ${esc(x.to)}` : ''}</td><td>${esc(x.mem)}</td><td class="a" style="color:#${TYPE_CLR[x.ty]}">${n(x.amount)}</td></tr>`).join('')}</tbody></table>
+<h2>توضیح شاخص‌ها</h2><dl class="gl">${GLOSS.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
 <div class="foot">ساخته‌شده با Finora · مدیریت مالی شخصی و خانوادگی</div>
 </body></html>`;
   }
@@ -2015,6 +2361,278 @@ ${PD.P.length ? `<h2>پرتفوی سرمایه‌گذاری <small style="font-w
   }
 
   addEventListener('finora-auth', () => { if (ui.page === 'settings') render(); });
+
+  /* ================= صفحه‌ی تحلیل هوشمند ================= */
+  const TONE_CLR = { good: 'var(--green)', info: 'var(--blue)', warn: 'var(--amber)', bad: 'var(--red)' };
+  const scClr = v => v >= 70 ? 'var(--green)' : v >= 40 ? 'var(--amber)' : 'var(--red)';
+  const ring = (score, tone, size = 120) => { const r = size / 2 - 10, c = 2 * Math.PI * r; return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--inset)" stroke-width="10"/><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${TONE_CLR[tone]}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(c * score / 100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size / 2} ${size / 2})"/></svg><b class="ring-n">${fa(score)}</b>`; };
+  function trendSVG(ms) {
+    const W = 320, H = 150, pad = 22, n = ms.length, mx = Math.max(1, ...ms.map(x => Math.max(x.inc, x.exp))), gw = (W - 10) / n, bw = Math.min(16, gw / 2.6);
+    return `<svg viewBox="0 0 ${W} ${H}" class="an-svg" role="img" aria-label="روند درآمد و هزینه">${ms.map((x, i) => { const cx = W - 5 - gw * (i + 0.5), hi = (H - pad - 8) * x.inc / mx, he = (H - pad - 8) * x.exp / mx;
+      return `<rect x="${(cx - bw - 1).toFixed(1)}" y="${(H - pad - hi).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1, hi).toFixed(1)}" rx="3" fill="var(--green)" opacity=".85"/><rect x="${(cx + 1).toFixed(1)}" y="${(H - pad - he).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1, he).toFixed(1)}" rx="3" fill="var(--red)" opacity=".85"/><text x="${cx.toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="10" fill="var(--mut)">${x.label}</text>`; }).join('')}</svg>`;
+  }
+  const teaser = () => {
+    const H = Eng.health(Eng.months(6)); if (!H || db.transactions.length < 8) return '';
+    return `<a class="card an-teaser" href="#/analysis"><span class="ring sm">${ring(H.total, H.tone, 64)}</span><div><b>سلامت مالی: ${esc(H.label)}</b><small>${esc(H.weakest.name)}: ${esc(H.weakest.text)}</small></div>${ic('chevL')}</a>`;
+  };
+  pages.analysis = () => {
+    ui.an = ui.an || { win: 6 };
+    const win = ui.an.win, ms = Eng.months(12), cur = ms[ms.length - 1], shown = ms.slice(-win), ym = Eng.nowYM();
+    const right = `<div class="seg" role="group" aria-label="بازه">${[3, 6, 12].map(n => `<button type="button" class="${win === n ? 'on' : ''}" data-act="anWin" data-v="${n}">${fa(n)} ماه</button>`).join('')}</div>`;
+    if (db.transactions.length < 5) return `${head('تحلیل هوشمند', 'درک وضعیت مالی و برنامه‌ریزی', '')}<section class="card">${emptyBlock('🧠', 'داده‌ی کافی نیست', 'برای تحلیل دقیق حداقل چند تراکنش ثبت کن. می‌توانی از فایل Excel یا CSV بانک هم وارد کنی.', `<div class="empty-acts"><button type="button" class="btn primary" data-act="importFile">${ic('upload')} ورود از فایل</button><button type="button" class="btn ghost" data-act="quickAdd">${ic('plus')} ثبت سریع با متن</button></div>`)}</section>`;
+    const H = Eng.health(ms), F = Eng.forecast(ms), AN = analyze({ list: Store.inRange(cur.s, cur.e), ym: { y: cur.y, m: cur.m }, range: [cur.s, cur.e] }), fixed = Eng.fixedCosts(ms.slice(-6)), bs = Eng.budgetStatus(cur, true);
+    const hCard = H ? `<section class="card an-health"><div class="an-hh"><span class="ring">${ring(H.total, H.tone)}</span><div><small class="mut">نمره‌ی سلامت مالی</small><h2 style="color:${TONE_CLR[H.tone]}">${esc(H.label)}</h2><p class="mut">از ۱۰۰؛ ترکیب ${fa(H.items.length)} شاخص بر اساس داده‌های ۳ تا ۶ ماه اخیر.</p></div></div>
+      <div class="an-comp">${H.items.map(x => `<div class="an-c"><div class="an-ct"><b>${esc(x.name)}</b><span>${esc(x.value)}</span></div><div class="bar"><span style="width:${Math.round(x.score)}%;background:${scClr(x.score)}"></span></div><small>${esc(x.text)}</small></div>`).join('')}</div>
+      <p class="mut an-note">ضعیف‌ترین بخش: «${esc(H.weakest.name)}». با بهبود آن بیشترین اثر را روی نمره می‌گذاری.</p></section>` : '';
+    const dir = F ? (F.expMean > 0 ? F.expSlope / F.expMean : 0) : 0;
+    const trCard = `<section class="card"><div class="card-h"><h3>روند و پیش‌بینی</h3><span class="mut small"><i class="dot g"></i> درآمد &nbsp; <i class="dot r"></i> هزینه</span></div>${trendSVG(shown)}
+      ${F ? `<div class="an-fc"><div><small>پیش‌بینی هزینه‌ی ماه بعد</small><b>${money(F.exp)}</b><em>بازه‌ی محتمل ${fmt(F.expLo)} تا ${fmt(F.expHi)}</em></div><div><small>پیش‌بینی درآمد</small><b>${money(F.inc)}</b></div><div><small>مانده‌ی پیش‌بینی‌شده</small><b style="color:${F.net >= 0 ? 'var(--green)' : 'var(--red)'}">${money(F.net)}</b></div></div>
+      <p class="mut an-note">${Math.abs(dir) < 0.03 ? 'روند هزینه‌ها تقریباً ثابت است.' : dir > 0 ? `هزینه‌ها ماهانه حدود ${fa(Math.round(dir * 100))}٪ در حال افزایش‌اند.` : `هزینه‌ها ماهانه حدود ${fa(Math.round(-dir * 100))}٪ در حال کاهش‌اند.`} پیش‌بینی بر اساس ${fa(F.months)} ماه کامل اخیر و روند آن‌هاست؛ تقریبی است.</p>` : '<p class="mut an-note">برای پیش‌بینی حداقل دو ماه کامل داده لازم است.</p>'}</section>`;
+    const spentCats = [...cur.byCat.entries()].filter(([k]) => !(db.budgets || {})[k]).sort((a, b) => b[1] - a[1]).slice(0, 4);
+    const bCard = `<section class="card"><div class="card-h"><h3>بودجه‌ی ${esc(cur.full)}</h3><button type="button" class="btn ghost sm" data-act="goalEdit">هدف پس‌انداز ${fa(db.saveTarget || 20)}٪ ${ic('edit')}</button></div>
+      ${bs.length ? bs.map(x => { const c = catOf(x.cat), p = Math.round(x.pct * 100); return `<button type="button" class="an-b" data-act="budgetEdit" data-id="${c.id}"><div class="an-ct"><b>${esc(c.icon)} ${esc(c.name)}</b><span>${fmt(x.spent)} از ${fmt(x.budget)}</span></div><div class="bar"><span style="width:${Math.min(100, p)}%;background:${p > 100 ? 'var(--red)' : p >= 80 ? 'var(--amber)' : 'var(--green)'}"></span></div><small style="color:${p > 100 ? 'var(--red)' : 'var(--mut)'}">${p > 100 ? `${fa(p - 100)}٪ بیش از بودجه (${fmt(x.spent - x.budget)} اضافه)` : x.projOver ? `با روند فعلی تا پایان ماه از بودجه می‌گذری (پیش‌بینی ${fmt(x.proj)})` : `${fa(p)}٪ مصرف شده · ${fmt(x.budget - x.spent)} باقی‌مانده`}</small></button>`; }).join('') : '<p class="mut">هنوز بودجه‌ای تعیین نکرده‌ای. برای هر دسته سقف ماهانه بگذار تا برنامه هشدار بدهد.</p>'}
+      ${spentCats.length ? `<div class="an-chips"><small class="mut">بدون بودجه:</small>${spentCats.map(([k, v]) => { const c = catOf(k); return `<button type="button" class="chip" data-act="budgetEdit" data-id="${c.id}">${esc(c.icon)} ${esc(c.name)} · ${fmt(v)}</button>`; }).join('')}</div>` : ''}
+      <div class="btn-row"><button type="button" class="btn primary" data-act="budgetSuggest">${ic('spark')} پیشنهاد خودکار بودجه</button>${bs.length ? `<button type="button" class="btn ghost" data-act="budgetClear">حذف بودجه‌ها</button>` : ''}</div></section>`;
+    const insCard = `<section class="card"><div class="card-h"><h3>یافته‌ها و هشدارها</h3></div><div class="an-ins">${AN.insights.map(x => `<div class="an-i" style="border-color:${TONE_CLR[x.tone]}"><b style="color:${TONE_CLR[x.tone]}">${TONE[x.tone][0]}</b> ${esc(x.text)}</div>`).join('') || '<p class="mut">یافته‌ای نیست.</p>'}</div></section>`;
+    const fxTot = fixed.reduce((a, x) => a + x.amount, 0), base = cur.exp || (F ? F.expMean : 0);
+    const fxCard = fixed.length ? `<section class="card"><div class="card-h"><h3>هزینه‌های ثابت احتمالی</h3><span class="mut small">${money(fxTot)} ماهانه</span></div><div class="an-fx">${fixed.slice(0, 6).map(x => `<div><span>${esc(catOf(x.cat).icon)} ${esc(x.note || catOf(x.cat).name)}</span><b>${money(x.amount)}</b><small>${fa(x.months)} ماه تکرار</small></div>`).join('')}</div>
+      <p class="mut an-note">${base > 0 ? `حدود ${fa(Math.round(fxTot / base * 100))}٪ از هزینه‌ی ماهانه‌ی تو ثابت است؛ هرچه این سهم بیشتر باشد، انعطاف کمتری برای صرفه‌جویی داری.` : ''} این فهرست خودکار و بر اساس تکرار مبلغ مشابه ساخته شده است.</p></section>` : '';
+    const tipCard = `<section class="card"><div class="card-h"><h3>پیشنهادهای مدیریتی</h3></div><ol class="an-tips">${AN.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ol><p class="mut an-note">${AN_NOTE}</p></section>`;
+    const acts = `<section class="card"><div class="card-h"><h3>خروجی و ورودی</h3></div><div class="btn-row"><button type="button" class="btn ghost" data-act="pdfMonth">${ic('download')} گزارش PDF</button><button type="button" class="btn ghost" data-act="xlsxMonth">${ic('download')} گزارش Excel</button><button type="button" class="btn ghost" data-act="importFile">${ic('upload')} ورود از فایل</button><button type="button" class="btn ghost" data-act="quickAdd">${ic('plus')} ثبت سریع با متن</button></div></section>`;
+    return `${head('تحلیل هوشمند', 'درک وضعیت مالی و برنامه‌ریزی', right)}<div class="an-wrap">${hCard}${trCard}${bCard}${insCard}${fxCard}${tipCard}${acts}</div>`;
+  };
+  function openBudgetForm(id) {
+    const c = db.categories.find(x => x.id === id && x.kind === 'expense'); if (!c) return;
+    const mo = Eng.months(4), hs = Eng.hist(mo).slice(-3), avg = hs.length ? Eng.mean(hs.map(x => x.byCat.get(id) || 0)) : 0;
+    ui.e = { id };
+    openModal(`<form data-form="budget" novalidate>${sheetHead(`بودجه‌ی «${esc(c.name)}»`)}
+      <div class="field"><label for="e-bud">سقف ماهانه (${esc(db.currency)})</label><input id="e-bud" data-amount="pos" inputmode="decimal" autocomplete="off" placeholder="خالی = بدون بودجه" autofocus></div>
+      <p class="mut" style="font-size:12.5px;margin-bottom:12px">${avg > 0 ? `میانگین هزینه‌ی این دسته در ${fa(hs.length)} ماه اخیر: ${money(avg)}` : 'هنوز سابقه‌ای برای میانگین نیست.'}</p>${sheetFoot()}</form>`, () => { $('#e-bud').value = db.budgets && db.budgets[id] ? U.formatInput(String(db.budgets[id]), dec(), false) : ''; });
+  }
+  function openGoalForm() {
+    openModal(`<form data-form="goal" novalidate>${sheetHead('هدف پس‌انداز')}
+      <div class="field"><label for="e-goal">چند درصد از درآمد را می‌خواهی پس‌انداز کنی؟</label><input id="e-goal" inputmode="numeric" autocomplete="off" placeholder="۲۰" autofocus></div>
+      <p class="mut" style="font-size:12.5px;margin-bottom:12px">این عدد در نمره‌ی سلامت و پیشنهادها استفاده می‌شود. مقدار رایج ۲۰٪ است.</p>${sheetFoot()}</form>`, () => { $('#e-goal').value = U.fa(String(db.saveTarget || 20)); });
+  }
+
+  /* ================= ورودی: فایل Excel/CSV و ثبت سریع با متن ================= */
+  const KW_EXP = { 'خوراک': ['رستوران', 'کافه', 'سوپر', 'نان', 'میوه', 'فست', 'پیتزا', 'ناهار', 'شام', 'صبحانه', 'اسنپ فود', 'اسنپ‌فود', 'دلیونی', 'قصابی', 'نانوایی', 'کافی'], 'حمل‌ونقل': ['اسنپ', 'تپسی', 'تاکسی', 'بنزین', 'مترو', 'اتوبوس', 'پارکینگ', 'عوارض', 'اتوبان', 'کرایه', 'ماشین'], 'قبوض': ['قبض', 'برق', 'گاز', 'آب ', 'اینترنت', 'همراه اول', 'ایرانسل', 'رایتل', 'شارژ', 'تلفن'], 'درمان': ['دارو', 'داروخانه', 'دکتر', 'بیمارستان', 'درمانگاه', 'آزمایش', 'دندان', 'ویزیت'], 'آموزش': ['کلاس', 'آموزش', 'دانشگاه', 'کتاب', 'دوره', 'شهریه', 'مدرسه'], 'تفریح': ['سینما', 'بازی', 'نتفلیکس', 'سفر', 'هتل', 'کنسرت', 'پارک', 'گردش'], 'مسکن': ['اجاره', 'رهن', 'مسکن', 'شارژ ساختمان', 'ودیعه'], 'خرید': ['دیجی', 'لباس', 'کفش', 'خرید', 'فروشگاه', 'پوشاک', 'لوازم'] };
+  const KW_INC = { 'حقوق': ['حقوق', 'دستمزد', 'پاداش', 'عیدی', 'مزد'], 'فروش': ['فروش'], 'هدیه': ['هدیه'], 'سرمایه‌گذاری': ['سود', 'سپرده', 'سهام', 'ارز'] };
+  const catKind = (name, kind) => db.categories.find(c => c.kind === kind && U.norm(c.name) === U.norm(name));
+  const otherCat = kind => catKind('سایر', kind) || db.categories.find(c => c.kind === kind);
+  function guessCat(text, kind) {
+    const t = ' ' + U.norm(text) + ' ';
+    for (const [name, words] of Object.entries(kind === 'income' ? KW_INC : KW_EXP)) if (words.some(w => t.includes(U.norm(w)))) { const c = catKind(name, kind); if (c) return c; }
+    return null;
+  }
+  const pad2 = n => String(n).padStart(2, '0');
+  const isoFromParts = (y, m, d) => { const iso = `${y}-${pad2(m)}-${pad2(d)}`, dt = new Date(Date.UTC(y, m - 1, d)); return J.validIso(iso) && dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d ? iso : null; };
+  function parseDateCell(v) {
+    if (v instanceof Date && !isNaN(v)) return isoFromParts(v.getUTCFullYear(), v.getUTCMonth() + 1, v.getUTCDate());
+    if (typeof v === 'number') { if (v > 20000 && v < 80000) { const d = new Date(Math.round((v - 25569) * 864e5)); return isoFromParts(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()); } return null; }
+    const s = U.latin(String(v ?? '')).replace(/[\u200c\u200f\u200e]/g, '').trim(); if (!s) return null;
+    let m = s.match(/(\d{4})\s*[\/\-.]\s*(\d{1,2})\s*[\/\-.]\s*(\d{1,2})/), y, mo, d;
+    if (m) { y = +m[1]; mo = +m[2]; d = +m[3]; } else { m = s.match(/(\d{1,2})\s*[\/\-.]\s*(\d{1,2})\s*[\/\-.]\s*(\d{4})/); if (!m) return null; d = +m[1]; mo = +m[2]; y = +m[3]; }
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    if (y < 1700) { const iso = J.toIso(y, mo, d), j = J.validIso(iso) ? J.fromIso(iso) : null; return j && j.y === y && j.m === mo && j.d === d ? iso : null; }
+    return isoFromParts(y, mo, d);
+  }
+  function parseAmt(v) {
+    if (typeof v === 'number') return Number.isFinite(v) ? v : NaN;
+    let s = U.latin(String(v ?? '')).replace(/[٬,،\s\u200c]/g, '').replace(/٫/g, '.').replace(/[−–—]/g, '-'); if (!s) return NaN;
+    s = s.replace(/تومان|ریال|تومن|IRR|IRT|rial|toman/gi, '');
+    const neg = /^\(.*\)$/.test(s) || /-$/.test(s) || /^-/.test(s), m = s.match(/\d+(?:\.\d+)?/); if (!m) return NaN;
+    return neg ? -Number(m[0]) : Number(m[0]);
+  }
+  const TYPE_WORDS = [['transfer', ['انتقال', 'transfer']], ['invest', ['سرمایه‌گذاری', 'سرمایه گذاری', 'invest']], ['income', ['درآمد', 'واریز', 'بستانکار', 'income', 'credit', 'deposit', 'دریافت', 'ورودی']], ['expense', ['هزینه', 'برداشت', 'بدهکار', 'expense', 'debit', 'withdraw', 'پرداخت', 'خروجی', 'خرج']]];
+  const typeFromText = v => { const t = U.norm(String(v ?? '')); if (!t) return null; for (const [k, ws] of TYPE_WORDS) if (ws.some(w => t.includes(U.norm(w)))) return k; return null; };
+
+  /* --- خواندن فایل --- */
+  function decodeText(buf) { let t = new TextDecoder('utf-8').decode(buf); if (t.includes('\uFFFD')) { try { t = new TextDecoder('windows-1256').decode(buf); } catch { } } return t.replace(/^\uFEFF/, ''); }
+  function csvRows(text) {
+    const first = text.split(/\r?\n/).slice(0, 5).join('\n'), cnt = c => (first.match(new RegExp(c === '\t' ? '\t' : '\\' + c, 'g')) || []).length;
+    const delim = [',', ';', '\t'].map(c => [c, cnt(c)]).sort((a, b) => b[1] - a[1])[0][0];
+    const rows = []; let row = [], cell = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (q) { if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += ch; }
+      else if (ch === '"') q = true;
+      else if (ch === delim) { row.push(cell); cell = ''; }
+      else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(cell); cell = ''; if (row.some(x => x.trim() !== '')) rows.push(row); row = []; }
+      else cell += ch;
+      if (rows.length > 6000) break;
+    }
+    row.push(cell); if (row.some(x => x.trim() !== '')) rows.push(row);
+    return rows.map(r => r.map(x => x.replace(/^'(?=[=+\-@])/, '').trim()));
+  }
+  const cellVal = v => { if (v == null) return ''; if (v instanceof Date) return v; if (typeof v === 'object') { if ('result' in v) return cellVal(v.result); if (v.richText) return v.richText.map(x => x.text).join(''); if ('text' in v) return String(v.text); return ''; } return typeof v === 'number' ? v : String(v).trim(); };
+  async function xlsxRows(buf) {
+    const X = await loadExcelJS(), wb = new X.Workbook(); await wb.xlsx.load(buf);
+    const sheets = wb.worksheets.filter(w => w.rowCount > 0); if (!sheets.length) return [];
+    const ws = sheets.find(w => /تراکنش/.test(w.name)) || sheets.sort((a, b) => b.rowCount - a.rowCount)[0], rows = [];
+    ws.eachRow({ includeEmpty: false }, row => { if (rows.length > 6000) return; const vals = []; row.eachCell({ includeEmpty: true }, (c, i) => { vals[i - 1] = cellVal(c.value); }); for (let i = 0; i < vals.length; i++) if (vals[i] === undefined) vals[i] = ''; rows.push(vals); });
+    return rows;
+  }
+  async function readFileRows(file) {
+    const n = file.name.toLowerCase(), buf = await file.arrayBuffer();
+    if (n.endsWith('.xlsx')) return xlsxRows(buf);
+    if (n.endsWith('.xls')) throw new Error('فرمت قدیمی xls پشتیبانی نمی‌شود؛ فایل را به xlsx یا csv ذخیره کن');
+    return csvRows(decodeText(buf));
+  }
+
+  /* --- تشخیص ستون‌ها --- */
+  const HINTS = { to: ['حساب مقصد', 'مقصد', 'to account'], date: ['تاریخ', 'date', 'زمان'], amount: ['مبلغ', 'amount', 'قیمت'], debit: ['بدهکار', 'برداشت', 'debit', 'withdraw'], credit: ['بستانکار', 'واریز', 'credit', 'deposit'], type: ['نوع', 'type', 'عملیات'], category: ['دسته', 'category', 'موضوع', 'گروه'], account: ['حساب', 'account', 'بانک'], member: ['عضو', 'member'], note: ['شرح', 'توضیح', 'description', 'note', 'memo', 'بابت'], tags: ['برچسب', 'tags'], qty: ['مقدار', 'qty', 'quantity'] };
+  const FIELD_LABEL = { date: 'تاریخ', amount: 'مبلغ', debit: 'برداشت / بدهکار', credit: 'واریز / بستانکار', type: 'نوع (درآمد/هزینه)', category: 'دسته', account: 'حساب', note: 'شرح', member: 'عضو' };
+  function findHeader(rows) {
+    let best = 0, bi = 0; const all = Object.values(HINTS).flat().map(w => U.norm(w));
+    rows.slice(0, 20).forEach((r, i) => { const sc = r.filter(c => typeof c === 'string' && c && all.some(w => U.norm(c).includes(w))).length; if (sc > best) { best = sc; bi = i; } });
+    return best >= 2 ? bi : (rows.length && rows[0].filter(c => typeof c === 'string' && c && isNaN(parseAmt(c)) && !parseDateCell(c)).length >= 2 ? 0 : -1);
+  }
+  function autoMap(headers) {
+    const map = {}, used = new Set(), H = headers.map(h => U.norm(String(h)));
+    for (const f of ['to', 'date', 'amount', 'debit', 'credit', 'type', 'category', 'member', 'note', 'tags', 'qty', 'account']) {
+      let idx = -1;
+      for (const w of HINTS[f].map(x => U.norm(x))) { idx = H.findIndex((h, i) => !used.has(i) && h === w); if (idx < 0) idx = H.findIndex((h, i) => !used.has(i) && h.includes(w)); if (idx >= 0) break; }
+      map[f] = idx; if (idx >= 0) used.add(idx);
+    }
+    return map;
+  }
+
+  /* --- ساخت تراکنش‌ها از ردیف‌ها --- */
+  const IMP = { s: null };
+  const dupKey = (date, type, amount, acc, note) => [date, type, amount, acc, U.norm(note || '').replace(/\s+/g, ' ').slice(0, 30)].join('|');
+  function buildImport(S, cfg) {
+    const rows = S.rows.slice(S.hdr + 1), m = cfg.map, g = (r, f) => m[f] >= 0 ? r[m[f]] : '';
+    const accByName = n => { const t = U.norm(String(n || '')); return t ? db.accounts.find(a => U.norm(a.name) === t) : null; };
+    const hasNeg = m.amount >= 0 && rows.some(r => parseAmt(g(r, 'amount')) < 0);
+    const counts = new Map(); db.transactions.forEach(t => { const k = dupKey(t.date, t.type, t.amount, t.account, t.note); counts.set(k, (counts.get(k) || 0) + 1); });
+    const d = dec(), items = [], st = { ok: 0, dup: 0, bad: 0, inc: 0, exp: 0 }, newCats = new Map();
+    for (const r of rows) {
+      if (!r.some(c => c !== '' && c != null)) continue;
+      const it = { row: r }; items.push(it);
+      const date = parseDateCell(g(r, 'date')); if (!date) { it.err = 'تاریخ نامعتبر'; st.bad++; continue; }
+      let type = typeFromText(g(r, 'type')), amount = NaN;
+      if (m.debit >= 0 || m.credit >= 0) { const dv = parseAmt(g(r, 'debit')), cv = parseAmt(g(r, 'credit')); if (dv > 0) { amount = dv; type = type || 'expense'; } else if (cv > 0) { amount = cv; type = type || 'income'; } }
+      if (!(amount > 0) && m.amount >= 0) {
+        const a = parseAmt(g(r, 'amount')); if (Number.isFinite(a) && a !== 0) { amount = Math.abs(a); if (!type) type = cfg.sign === 'income' ? 'income' : cfg.sign === 'expense' ? 'expense' : hasNeg ? (a < 0 ? 'expense' : 'income') : 'expense'; }
+      }
+      if (!(amount > 0)) { it.err = 'مبلغ نامعتبر'; st.bad++; continue; }
+      if (amount > 1e13) { it.err = 'مبلغ بیش از حد بزرگ'; st.bad++; continue; }
+      amount = Math.round(amount * 10 ** d) / 10 ** d;
+      const accCell = String(g(r, 'account') ?? ''), acc = accByName(accCell) || db.accounts.find(a => a.id === cfg.account) || db.accounts[0];
+      const note = String(g(r, 'note') ?? '').slice(0, 200), catText = String(g(r, 'category') ?? '').trim();
+      const tx = { type, amount, date, account: acc.id, toAccount: null, category: null, member: null, note, tags: [], side: null, asset: null, assetName: '', qty: null };
+      const mem = (() => { const t = U.norm(String(g(r, 'member') ?? '')); return (t && db.members.find(x => U.norm(x.name) === t)) || db.members[0]; })(); tx.member = mem ? mem.id : null;
+      const tg = String(g(r, 'tags') ?? '').split(/[\s,،#]+/).filter(Boolean).slice(0, 8); tx.tags = [...new Set(tg)];
+      if (type === 'transfer') { const to = accByName(g(r, 'to')); if (!to || to.id === acc.id) { it.err = 'حساب مقصد انتقال مشخص نیست'; st.bad++; continue; } tx.toAccount = to.id; tx.member = null; }
+      else if (type === 'invest') {
+        tx.side = /^\s*فروش/.test(catText) ? 'sell' : 'buy'; const ak = Store.ASSETS.find(a => catText.includes(a.name)); tx.asset = ak ? ak.id : 'other';
+        const q = parseAmt(g(r, 'qty')); tx.qty = q > 0 ? q : null;
+      } else {
+        let cat = catText ? catKind(catText, type) : null;
+        if (!cat && catText && cfg.newCats) { const key = type + '|' + U.norm(catText); if (!newCats.has(key)) newCats.set(key, { kind: type, name: catText.slice(0, 40) }); it.newCat = key; }
+        else if (!cat) cat = guessCat(catText + ' ' + note, type) || otherCat(type);
+        tx.category = cat ? cat.id : null;
+      }
+      if (cfg.dupSkip) { const k = dupKey(date, type, amount, acc.id, note), n = counts.get(k) || 0; if (n > 0) { counts.set(k, n - 1); it.dup = true; st.dup++; it.tx = tx; continue; } }
+      it.tx = tx; st.ok++; if (type === 'income') st.inc += amount; else if (type === 'expense') st.exp += amount;
+    }
+    return { items, st, newCats };
+  }
+  function impConfig() {
+    const S = IMP.s, map = {};
+    Object.keys(HINTS).forEach(f => { const el = $('#imp-' + f); map[f] = el ? +el.value : -1; });
+    return { map, account: +$('#imp-acc').value, sign: $('#imp-sign').value, dupSkip: $('#imp-dup').checked, newCats: $('#imp-newcat').checked };
+  }
+  function impRefresh() {
+    const S = IMP.s; if (!S) return; const cfg = impConfig(); S.cfg = cfg; S.res = buildImport(S, cfg);
+    const { items, st, newCats } = S.res, okItems = items.filter(x => x.tx && !x.dup && !x.err), bad = items.filter(x => x.err).slice(0, 3);
+    const rowHTML = x => { const t = x.tx, c = t.category ? catOf(t.category).name : (x.newCat ? S.res.newCats.get(x.newCat).name + ' (جدید)' : '—'); return `<tr><td>${jdate(t.date)}</td><td><span class="badge" style="background:#${TYPE_CLR[t.type] || '64748b'}">${TYPE_FA[t.type]}</span></td><td>${esc(c)}${t.note ? `<small class="mut"> · ${esc(t.note.slice(0, 30))}</small>` : ''}</td><td class="num">${fmt(t.amount)}</td></tr>`; };
+    $('#imp-preview').innerHTML = `<div class="imp-stats"><span class="ok">${fa(st.ok)} قابل ورود</span><span>${fa(st.dup)} تکراری</span><span class="${st.bad ? 'bad' : ''}">${fa(st.bad)} نامعتبر</span></div>
+      ${st.ok ? `<p class="mut an-note" style="margin:6px 0">مجموع درآمد ${money(st.inc)} · مجموع هزینه ${money(st.exp)}${newCats.size ? ` · ${fa(newCats.size)} دسته‌ی جدید ساخته می‌شود` : ''}</p><div class="imp-tbl"><table>${okItems.slice(0, 6).map(rowHTML).join('')}</table></div>` : '<p class="mut an-note">هیچ ردیف قابل ورودی پیدا نشد؛ ستون «تاریخ» و «مبلغ» را درست انتخاب کن.</p>'}
+      ${bad.length ? `<p class="mut an-note" style="color:var(--red)">نمونه ردیف‌های نامعتبر: ${bad.map(x => esc(x.err)).join('، ')}</p>` : ''}`;
+    const b = $('[data-act=importGo]'); if (b) { b.disabled = !st.ok; b.textContent = st.ok ? `ورود ${fa(st.ok)} تراکنش` : 'چیزی برای ورود نیست'; }
+  }
+  function openImportSheet(S) {
+    IMP.s = S;
+    const opts = (sel) => `<option value="-1">— ندارد —</option>${S.headers.map((h, i) => `<option value="${i}" ${i === sel ? 'selected' : ''}>${fa(i + 1)}: ${esc(String(h).slice(0, 24) || 'ستون')}</option>`).join('')}`;
+    openModal(`<div id="imp">${sheetHead('ورود از فایل')}
+      <p class="mut" style="font-size:12.5px;margin:0 0 10px">${esc(S.name)} · ${fa(S.rows.length - S.hdr - 1)} ردیف. ستون‌ها خودکار تشخیص داده شد؛ اگر اشتباه بود اصلاح کن.</p>
+      <div class="imp-map">${Object.keys(FIELD_LABEL).map(f => `<label for="imp-${f}">${FIELD_LABEL[f]}</label><select id="imp-${f}">${opts(S.map[f])}</select>`).join('')}</div>
+      <input type="hidden" id="imp-to" value="${S.map.to}"><input type="hidden" id="imp-tags" value="${S.map.tags}"><input type="hidden" id="imp-qty" value="${S.map.qty}">
+      <div class="imp-map"><label for="imp-acc">حساب پیش‌فرض</label><select id="imp-acc">${db.accounts.map(a => `<option value="${a.id}">${esc(a.icon)} ${esc(a.name)}</option>`).join('')}</select>
+        <label for="imp-sign">مبلغ‌ها</label><select id="imp-sign"><option value="auto">خودکار (منفی = هزینه)</option><option value="expense">همه هزینه</option><option value="income">همه درآمد</option></select></div>
+      <label class="imp-chk"><input type="checkbox" id="imp-dup" checked> ردیف‌های تکراری (مشابه تراکنش‌های موجود) رد شود</label>
+      <label class="imp-chk"><input type="checkbox" id="imp-newcat" ${S.map.category >= 0 ? 'checked' : ''}> دسته‌های ناشناس به‌صورت دسته‌ی جدید ساخته شود</label>
+      <div id="imp-preview"></div>
+      <div class="sheet-foot"><button type="button" class="btn primary big grow" data-act="importGo">ورود</button><button type="button" class="btn ghost" data-act="closeModal">انصراف</button></div></div>`, () => { impRefresh(); });
+  }
+  async function processFile(file) {
+    if (!file) return;
+    if (file.size > 15e6) { toast('فایل بیش از حد بزرگ است (حداکثر ۱۵ مگابایت)', { type: 'err' }); return; }
+    toast('در حال خواندن فایل…');
+    let rows; try { rows = await readFileRows(file); } catch (e) { toast(e.message === 'load' ? 'برای خواندن Excel یک بار اتصال اینترنت لازم است' : (e.message || 'خواندن فایل ممکن نشد'), { type: 'err' }); return; }
+    rows = rows.filter(r => r.some(c => c !== '' && c != null));
+    if (rows.length < 2) { toast('فایل خالی است یا ردیفی پیدا نشد', { type: 'err' }); return; }
+    const hdr = findHeader(rows), headers = hdr >= 0 ? rows[hdr] : rows[0].map((_, i) => `ستون ${i + 1}`);
+    if (hdr < 0) rows.unshift(headers);
+    const S = { name: file.name, rows, hdr: Math.max(0, hdr), headers, map: autoMap(headers) };
+    if (S.map.date < 0 || (S.map.amount < 0 && S.map.debit < 0 && S.map.credit < 0)) toast('ستون تاریخ یا مبلغ خودکار پیدا نشد؛ دستی انتخاب کن');
+    openImportSheet(S);
+  }
+  function pickFile() {
+    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.csv,.txt,.xlsx,text/csv'; inp.style.display = 'none';
+    inp.onchange = () => { processFile(inp.files[0]); inp.remove(); }; document.body.append(inp); inp.click();
+  }
+  function commitImport() {
+    const S = IMP.s; if (!S || !S.res) return; const { items, newCats } = S.res, todo = items.filter(x => x.tx && !x.dup && !x.err); if (!todo.length) return;
+    try { localStorage.setItem('finora_pre_import_backup', JSON.stringify(db)); } catch { }
+    const made = new Map();
+    newCats.forEach((v, k) => { const c = { id: Store.uid(), kind: v.kind, name: v.name, icon: '✨', color: Store.PALETTE[(db.categories.length + 3) % 12] }; db.categories.push(c); made.set(k, c.id); });
+    todo.forEach(x => { const t = x.tx; if (x.newCat) t.category = made.get(x.newCat); db.transactions.push({ id: Store.uid(), ...t, recId: null }); });
+    closeModal(); IMP.s = null; commit(`${fa(todo.length)} تراکنش وارد شد ✓`);
+  }
+
+  /* --- ثبت سریع با متن --- */
+  const MUL = { 'میلیارد': 1e9, 'میلیون': 1e6, 'هزار': 1e3, 'k': 1e3, 'm': 1e6 };
+  function parseQuickLine(line, accId) {
+    let t = U.latin(line).replace(/[٬،]/g, ' ').replace(/(\d),(\d{3})/g, '$1$2').trim(); if (!t) return null;
+    let date = J.todayIso(); const off = /پریروز/.test(t) ? -2 : /دیروز/.test(t) ? -1 : 0;
+    t = t.replace(/پریروز|دیروز|امروز/g, ' ');
+    const dm = t.match(/\d{4}\s*[\/\-.]\s*\d{1,2}\s*[\/\-.]\s*\d{1,2}/); if (dm) { const p = parseDateCell(dm[0]); if (p) { date = p; t = t.replace(dm[0], ' '); } }
+    else if (off) date = J.addDays(date, off);
+    const re = /(\d+(?:\.\d+)?)\s*(میلیارد|میلیون|هزار|k|m)?\s*(تومان|تومن|ریال)?/gi, cand = []; let m;
+    while ((m = re.exec(t))) cand.push({ txt: m[0], v: Number(m[1]) * (m[2] ? MUL[m[2].toLowerCase()] : 1), strong: !!(m[2] || m[3]), cur: m[3] || '' });
+    if (!cand.length) return null;
+    const pick = cand.filter(c => c.strong).sort((a, b) => b.v - a.v)[0] || cand.sort((a, b) => b.v - a.v)[0];
+    let amount = pick.v; if (db.currency === 'ریال' && /تومان|تومن/.test(pick.cur)) amount *= 10; else if (db.currency === 'تومان' && /ریال/.test(pick.cur)) amount /= 10;
+    amount = Math.round(amount * 10 ** dec()) / 10 ** dec(); if (!(amount > 0) || amount > 1e13) return null;
+    const note = t.replace(pick.txt, ' ').replace(/\s+/g, ' ').trim().slice(0, 100);
+    const type = /حقوق|درآمد|واریز|دریافت|پاداش|عیدی|فروختم|سود/.test(t) ? 'income' : 'expense';
+    const cat = guessCat(note, type) || otherCat(type), acc = db.accounts.find(a => t.includes(a.name)) || db.accounts.find(a => a.id === accId) || db.accounts[0];
+    return { type, amount, date, cat: cat ? cat.id : null, account: acc.id, note: note || (cat ? cat.name : '') };
+  }
+  const qaParse = () => { const acc = +$('#qa-acc').value; return $('#qa-text').value.split(/\n+/).map(l => ({ line: l, r: parseQuickLine(l, acc) })).filter(x => x.line.trim()); };
+  function qaRefresh() {
+    const rows = qaParse(), ok = rows.filter(x => x.r);
+    $('#qa-prev').innerHTML = rows.length ? `<div class="imp-tbl"><table>${rows.map(x => x.r ? `<tr><td>${jdate(x.r.date)}</td><td><span class="badge" style="background:#${TYPE_CLR[x.r.type]}">${TYPE_FA[x.r.type]}</span></td><td>${esc(catOf(x.r.cat).name)}<small class="mut"> · ${esc(x.r.note.slice(0, 26))}</small></td><td class="num">${fmt(x.r.amount)}</td></tr>` : `<tr><td colspan="4" class="mut">مبلغ پیدا نشد: ${esc(x.line.slice(0, 40))}</td></tr>`).join('')}</table></div>` : '<p class="mut an-note">هر خط یک تراکنش. مثال: «ناهار ۱۲۰ هزار»، «دیروز بنزین ۸۰۰ هزار»، «حقوق ۲۵ میلیون».</p>';
+    const b = $('[data-act=quickGo]'); if (b) { b.disabled = !ok.length; b.textContent = ok.length ? `افزودن ${fa(ok.length)} تراکنش` : 'افزودن'; }
+  }
+  function openQuick() {
+    openModal(`<div id="qa">${sheetHead('ثبت سریع با متن')}
+      <div class="field"><label for="qa-text">هر خط یک تراکنش</label><textarea id="qa-text" rows="5" placeholder="ناهار ۱۲۰ هزار&#10;دیروز بنزین ۸۰۰ هزار&#10;حقوق ۲۵ میلیون" autofocus></textarea></div>
+      <div class="field"><label for="qa-acc">حساب</label><select id="qa-acc" class="imp-sel">${db.accounts.map(a => `<option value="${a.id}">${esc(a.icon)} ${esc(a.name)}</option>`).join('')}</select></div>
+      <div id="qa-prev"></div>
+      <div class="sheet-foot"><button type="button" class="btn primary big grow" data-act="quickGo" disabled>افزودن</button><button type="button" class="btn ghost" data-act="closeModal">انصراف</button></div></div>`, () => qaRefresh());
+  }
+  function commitQuick() {
+    const ok = qaParse().filter(x => x.r).map(x => x.r); if (!ok.length) return;
+    const mem = db.members[0];
+    ok.forEach(r => db.transactions.push({ id: Store.uid(), type: r.type, amount: r.amount, date: r.date, account: r.account, toAccount: null, category: r.cat, member: mem ? mem.id : null, note: r.note, tags: [], side: null, asset: null, assetName: '', qty: null, recId: null }));
+    closeModal(); commit(`${fa(ok.length)} تراکنش ثبت شد ✓`);
+  }
+  document.addEventListener('change', e => { if (e.target.closest && e.target.closest('#imp')) impRefresh(); if (e.target.closest && e.target.closest('#qa')) qaRefresh(); });
+  document.addEventListener('input', e => { if (e.target.id === 'qa-text') qaRefresh(); });
 
   function loadSample() {
     const rnd = U.mulberry32(1405), R = (a, b) => Math.round((a + (b - a) * rnd()) / 50000) * 50000;
@@ -2064,6 +2682,20 @@ ${PD.P.length ? `<h2>پرتفوی سرمایه‌گذاری <small style="font-w
     pmSet: el => { ui.cur = { y: ui.pm.y, m: +el.dataset.m }; ui.anim = true; closeModal(); render(); },
     moreTx: () => { ui.tx.limit += 150; renderTxList(); },
     fltType: el => { ui.tx.type = el.dataset.v; ui.tx.limit = 150; renderTxList(); },
+    importFile: () => pickFile(),
+    importGo: () => commitImport(),
+    quickAdd: () => openQuick(),
+    quickGo: () => commitQuick(),
+    anWin: el => { ui.an = ui.an || {}; ui.an.win = +el.dataset.v; render(); },
+    budgetEdit: el => openBudgetForm(+el.dataset.id),
+    goalEdit: () => openGoalForm(),
+    budgetSuggest: async () => {
+      const sug = Eng.suggestBudgets(Eng.months(7)), n = Object.keys(sug).length;
+      if (!n) { toast('برای پیشنهاد بودجه حداقل یک ماه کامل داده لازم است', { type: 'err' }); return; }
+      if (!await ask({ title: 'بودجه‌ی پیشنهادی', text: `برای ${fa(n)} دسته بر اساس میانگین ۳ ماه اخیر (۵٪ کمتر) بودجه تعیین می‌شود. بودجه‌های فعلی جایگزین می‌شوند.`, ok: 'اعمال' })) return;
+      db.budgets = sug; commit('بودجه‌ها تعیین شد ✓');
+    },
+    budgetClear: async () => { if (await ask({ title: 'حذف بودجه‌ها', text: 'همه‌ی بودجه‌های دسته‌ها پاک می‌شود.', ok: 'حذف', danger: true })) { db.budgets = {}; commit('بودجه‌ها حذف شد'); } },
     acctSync: async () => { const au = window.FinoraAuth; if (!au || !au.isReady()) { toast('ابتدا وارد حساب شو', { type: 'err' }); return; } toast('در حال همگام‌سازی…'); await au.syncNow(); render(); if (au.status() === 'error') toast('همگام‌سازی ناموفق بود؛ اتصال اینترنت را بررسی کن', { type: 'err' }); else toast('همگام‌سازی انجام شد ✓'); },
     acctReset: async () => { try { await window.FinoraAuth.resetPassword(); toast('لینک تغییر رمز به ایمیلت ارسال شد'); } catch (e) { toast(e.message || 'ارسال لینک ناموفق بود', { type: 'err' }); } },
     acctOut: async () => { if (await ask({ title: 'خروج از حساب', text: 'اطلاعات این دستگاه بعد از ذخیره در حسابت از روی این دستگاه پاک می‌شود و با ورود دوباره برمی‌گردد.', ok: 'خروج', danger: true })) window.FinoraAuth.signOut(); },
@@ -2188,6 +2820,15 @@ ${PD.P.length ? `<h2>پرتفوی سرمایه‌گذاری <small style="font-w
       const r = db.recurring.find(x => x.id === ui.e.id), amt = Math.round(U.parseNum($('#e-amt').value) * 100) / 100; if (!r) return closeModal();
       if (!(amt > 0) || amt > 1e13) return fail('#e-amt', 'مبلغ معتبر نیست');
       r.amount = amt; r.note = $('#e-note').value.trim().slice(0, 200); closeModal(); commit('ذخیره شد ✓');
+    },
+    budget() {
+      const v = $('#e-bud').value.trim(), id = ui.e.id; db.budgets = db.budgets || {};
+      if (v === '') delete db.budgets[id]; else { const n = U.parseNum(v); if (!(n > 0) || n > 1e13) return fail('#e-bud', 'مبلغ معتبر نیست'); db.budgets[id] = n; }
+      closeModal(); commit('بودجه ذخیره شد ✓');
+    },
+    goal() {
+      const n = Math.round(U.parseNum($('#e-goal').value)); if (!(n >= 1 && n <= 90)) return fail('#e-goal', 'عددی بین ۱ تا ۹۰ بنویس');
+      db.saveTarget = n; closeModal(); commit('هدف پس‌انداز ذخیره شد ✓');
     },
     price() {
       const v = $('#e-price').value.trim(), key = ui.e.key;
@@ -2319,7 +2960,7 @@ ${PD.P.length ? `<h2>پرتفوی سرمایه‌گذاری <small style="font-w
 <script src="lib/supabase.js"></script>
 <script>window.supabase||document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
-/* Finora Cloud Auth v2 — همگام‌سازی شرطی و امن‌تر
+/* Finora Cloud Auth v1 — اتصال به Supabase
    فقط Project URL و anon/publishable key را در این تنظیمات قرار بده.
    هرگز service_role key را در این فایل قرار نده. */
 (() => {
@@ -2346,20 +2987,9 @@ ${PD.P.length ? `<h2>پرتفوی سرمایه‌گذاری <small style="font-w
   const setTs=v=>{ try{ if(v) localStorage.setItem(TS_KEY,v); }catch{} };
   const stable=v=>JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.keys(x).sort().reduce((o,key)=>(o[key]=x[key],o),{}):x);
   const table=()=>client.from('finora_data');
-  /* نوشتن شرطی: اگر نسخه‌ی ابری بین خواندن و نوشتن تغییر کرده باشد،
-     به‌جای بازنویسی آن، عملیات متوقف می‌شود. */
-  async function pushLocal(user,payload,expectedTs=null) {
-    const now=new Date().toISOString();
-    let query;
-    if(expectedTs) {
-      query=table().update({payload,updated_at:now})
-        .eq('user_id',user.id).eq('updated_at',expectedTs);
-    } else {
-      query=table().insert({user_id:user.id,payload,updated_at:now});
-    }
-    const {data,error}=await query.select('updated_at').maybeSingle();
+  async function pushLocal(user,payload) {
+    const {data,error}=await table().upsert({user_id:user.id,payload,updated_at:new Date().toISOString()},{onConflict:'user_id'}).select('updated_at').single();
     if(error) throw error;
-    if(!data) throw new Error('نسخه‌ی ابری هم‌زمان تغییر کرده است. برای جلوگیری از حذف اطلاعات، همگام‌سازی متوقف شد؛ دوباره همگام‌سازی کن.');
     setTs(data.updated_at); dirty=false;
     document.documentElement.dataset.cloud='synced';
   }
@@ -2381,26 +3011,19 @@ ${PD.P.length ? `<h2>پرتفوی سرمایه‌گذاری <small style="font-w
     if (!ready || !client || syncing) { queued=true; return; }
     syncing=true; queued=false;
     try {
-      const {data:{user},error:authError}=await client.auth.getUser();
-      if(authError) throw authError;
-      if(!user) return;
+      const {data:{user}}=await client.auth.getUser(); if(!user) return;
       const payload=localData(); if(!payload) return;
       const {data:row,error:e1}=await table().select('updated_at').eq('user_id',user.id).maybeSingle();
       if(e1) throw e1;
-      let expectedTs=row?.updated_at||null;
       if(row && row.updated_at!==getTs()) {
+        /* دستگاه دیگری بعد از آخرین همگام‌سازی این دستگاه چیزی ذخیره کرده است */
         const {data:full,error:e2}=await table().select('payload,updated_at').eq('user_id',user.id).single();
         if(e2) throw e2;
         if(!hasLocalData(payload)) { takeCloud(full); return; }
         if(askConflict(full)) return;
-        expectedTs=full.updated_at; // کاربر نسخه‌ی همین لحظه‌ی ابر را دیده و انتخاب کرده است
       }
-      await pushLocal(user,payload,expectedTs);
-    } catch(e) {
-      document.documentElement.dataset.cloud='error';
-      console.error('Finora cloud sync:',e);
-      message('همگام‌سازی انجام نشد؛ اطلاعات محلی حفظ شده است. '+(e.message||''),'err');
-    }
+      await pushLocal(user,payload);
+    } catch(e) { document.documentElement.dataset.cloud='error'; console.error('Finora cloud sync:',e); }
     finally { syncing=false; if(queued) scheduleSave(); }
   }
   function scheduleSave() { if(!ready) return; dirty=true; clearTimeout(syncTimer); syncTimer=setTimeout(cloudSave,1100); }
@@ -2423,7 +3046,7 @@ ${PD.P.length ? `<h2>پرتفوی سرمایه‌گذاری <small style="font-w
       else if(getTs()===data.updated_at) { needPush=true; }   /* تغییرات آفلاین همین دستگاه: به حساب می‌رود */
       else { if(askConflict(data)) return; needPush=true; }
     }
-    if(needPush) await pushLocal(user,local,data?.updated_at||null);
+    if(needPush) await pushLocal(user,local);
     curUser=user; ready=true; gate.hidden=true; $('authUser').hidden=false; $('authUserEmail').textContent=user.email||'حساب کاربری';
     if(typeof Store !== 'undefined' && Store.save) {
       const original=Store.save;
@@ -2436,12 +3059,10 @@ ${PD.P.length ? `<h2>پرتفوی سرمایه‌گذاری <small style="font-w
     if(document.visibilityState!=='visible' || !ready || dirty || syncing || !client) return;
     try {
       const {data:{user}}=await client.auth.getUser(); if(!user) return;
-      const {data:row,error}=await table().select('updated_at').eq('user_id',user.id).maybeSingle();
-      if(error) throw error;
+      const {data:row}=await table().select('updated_at').eq('user_id',user.id).maybeSingle();
       if(row && row.updated_at!==getTs()) {
-        const {data:full,error:fullError}=await table().select('payload,updated_at').eq('user_id',user.id).single();
-        if(fullError) throw fullError;
-        if(full && full.payload && !dirty && !syncing) takeCloud(full);
+        const {data:full}=await table().select('payload,updated_at').eq('user_id',user.id).single();
+        if(full && full.payload && !dirty) takeCloud(full);
       }
     } catch(e) { console.error('Finora refresh:',e); }
   });
